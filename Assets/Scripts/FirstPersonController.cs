@@ -1,0 +1,144 @@
+using Unity.Cinemachine;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class FirstPersonController : MonoBehaviour
+{
+    public PlayerInputSystem playerInputSys; //reference to the input system
+
+    public float movementSpeed = 5f;
+    public float jumpForce = 5f;
+    public float fallMultiplier = 3f;
+    public float lowJumpMultiplier = 2f;
+
+    public Rigidbody rb;
+    public bool isGrounded = true;
+    public Animator childAnimator;
+    public Animator parentAnimator;
+
+    public bool isWalking = false;
+    public bool isSprinting = false;
+    public bool isJumping = false;
+    public bool isCrouching = false;
+
+    public float rotationSpeed = 1f;
+
+    public CinemachinePanTilt _cineCam;
+
+    void Awake()
+    {
+        playerInputSys = new PlayerInputSystem(); //initialises the InputSystem
+    }
+
+    void OnEnable()
+    {
+        playerInputSys.Enable();
+    }
+
+    void OnDisable()
+    {
+        playerInputSys.Disable();
+    }
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        //parentAnimator = GetComponent<Animator>();
+        //childAnimator = GetComponentInChildren<Animator>();
+        LockCursor(true);
+    }
+    
+
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+        Vector2 moveInput = playerInputSys.Player.Move.ReadValue<Vector2>();
+        Vector3 moveInput3D = new Vector3(moveInput.x, 0f, moveInput.y);
+
+        float panAngle = _cineCam.PanAxis.Value;
+        Quaternion panRotation = Quaternion.Euler(0f, panAngle, 0f);
+
+        Vector3 moveDir = panRotation * moveInput3D;
+
+        transform.Translate(moveDir * Time.fixedDeltaTime * movementSpeed, Space.World);
+        transform.localRotation = panRotation;
+        
+
+        //updating animator for walking
+        if(moveDir != Vector3.zero)
+        {
+            isWalking = true;
+            UpdateAnimations();
+        }
+        else
+        {
+            isWalking = false;
+            UpdateAnimations();
+        }
+
+        //better falling logic
+        if(rb.linearVelocity.y < 0f) //falling
+        {
+            rb.linearVelocity += Vector3.up * Physics.gravity.y * (fallMultiplier - 1) * Time.fixedDeltaTime;
+        }
+        else if(rb.linearVelocity.y > 0f && !playerInputSys.Player.Jump.IsPressed()) //lower jump
+        {
+            rb.linearVelocity += Vector3.up * Physics.gravity.y * (lowJumpMultiplier - 1) * Time.fixedDeltaTime;
+        }
+    }
+
+    //Ground Collision
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = true;
+            isJumping = false;
+            UpdateAnimations();
+        }
+    }
+
+
+
+    public void OnJump() //input system method for jump
+    {
+        if(isGrounded)
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            isJumping = true;
+            isGrounded = false;
+            UpdateAnimations();
+        }
+    }
+
+    public void OnCrouch() //input system method for crouching
+    {
+        //Debug.Log("crouching");
+        if(isGrounded)
+        {
+            isCrouching = !isCrouching;
+            UpdateAnimations();
+        }
+    }
+
+    void UpdateAnimations()
+    {
+        childAnimator.SetBool("isWalking", isWalking);
+        childAnimator.SetBool("isJumping", isJumping);
+        childAnimator.SetBool("isGrounded", isGrounded);
+        childAnimator.SetBool("isCrouching", isCrouching);
+        parentAnimator.SetBool("isCrouching", isCrouching );
+    }
+
+    public void LockCursor(bool isLocked)
+    {
+        if(isLocked)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Confined;
+        }
+    }
+}
