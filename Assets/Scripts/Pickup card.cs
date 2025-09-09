@@ -5,6 +5,8 @@ public class Pickupcard : MonoBehaviour
     public int CardNumber = 0;
     public string CardName;
 
+    public GameObject InteractText;
+
     void Start()
     {
         if(CardName == null)
@@ -19,7 +21,23 @@ public class Pickupcard : MonoBehaviour
         {
             other.gameObject.GetComponent<Inventory>().AddCard(CardNumber, CardName);
             print("Picked up");
+            InteractText.SetActive(false);
             Destroy(gameObject);
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "Player")
+        {
+            InteractText.SetActive(true);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.tag == "Player")
+        {
+            InteractText.SetActive(false);
         }
     }
 }

@@ -7,6 +7,9 @@ public class Reader : MonoBehaviour
     public Animator Door_Animator;
     public bool IsLocked = true;
 
+    public GameObject InteractText;
+    public Animator CanvasAnim;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,17 +34,19 @@ public class Reader : MonoBehaviour
     }
     private void OnTriggerStay(Collider other)
     {
-        if ((other.tag == "Player") && FirstPersonController.IsInteracting)
+        if ((other.tag == "Player") && FirstPersonController.IsInteracting && IsLocked)
         {
             if(other.gameObject.GetComponent<Inventory>().playerInv.Contains(RequiredCard))
             {
                 print("has card");
                 IsLocked = false;
                 UpdateDoor();
+                InteractText.SetActive(false);
             }
             else
             {
                 print("doesnt have card");
+                CanvasAnim.SetTrigger("WrongText");
             }
         }
     }
@@ -54,5 +59,21 @@ public class Reader : MonoBehaviour
     void UpdateDoor()
     {
         Door_Animator.SetBool("Locked", IsLocked);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "Player" && IsLocked)
+        {
+            InteractText.SetActive(true);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.tag == "Player" && IsLocked)
+        {
+            InteractText.SetActive(false);
+        }
     }
 }
