@@ -6,15 +6,18 @@ public class FirstPersonController : MonoBehaviour
 {
     public PlayerInputSystem playerInputSys; //reference to the input system
 
-    public float movementSpeed = 5f;
+    public float movementSpeed;
+    public float walkSpeed = 8f;
+    public float sprintSpeed = 10f;
+
     public float jumpForce = 5f;
     public float fallMultiplier = 3f;
     public float lowJumpMultiplier = 2f;
 
     public Rigidbody rb;
     public bool isGrounded = true;
-    public Animator childAnimator;
-    public Animator parentAnimator;
+    //public Animator childAnimator;
+    //public Animator parentAnimator;
 
     public bool isWalking = false;
     public bool isSprinting = false;
@@ -24,6 +27,8 @@ public class FirstPersonController : MonoBehaviour
     public float rotationSpeed = 1f;
 
     public CinemachinePanTilt _cineCam;
+
+    public static bool IsInteracting = false; //bool for cards to check if player is pressing interact
 
     void Awake()
     {
@@ -52,6 +57,22 @@ public class FirstPersonController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        //sprinting
+        if(playerInputSys.Player.Sprint.IsPressed())
+        {
+            isSprinting = true;
+            isWalking = false;
+            movementSpeed = sprintSpeed;
+        }
+        else
+        {
+            isSprinting = false;
+            isWalking = true;
+            movementSpeed = walkSpeed;
+        }
+
+
+
         Vector2 moveInput = playerInputSys.Player.Move.ReadValue<Vector2>();
         Vector3 moveInput3D = new Vector3(moveInput.x, 0f, moveInput.y);
 
@@ -68,12 +89,12 @@ public class FirstPersonController : MonoBehaviour
         if(moveDir != Vector3.zero)
         {
             isWalking = true;
-            UpdateAnimations();
+            //UpdateAnimations();
         }
         else
         {
             isWalking = false;
-            UpdateAnimations();
+            //UpdateAnimations();
         }
 
         //better falling logic
@@ -85,6 +106,17 @@ public class FirstPersonController : MonoBehaviour
         {
             rb.linearVelocity += Vector3.up * Physics.gravity.y * (lowJumpMultiplier - 1) * Time.fixedDeltaTime;
         }
+
+
+        //check if interacting
+        if(playerInputSys.Player.Interact.IsPressed())
+        {
+            IsInteracting = true;
+        }
+        else
+        {
+            IsInteracting = false;
+        }
     }
 
     //Ground Collision
@@ -94,7 +126,7 @@ public class FirstPersonController : MonoBehaviour
         {
             isGrounded = true;
             isJumping = false;
-            UpdateAnimations();
+            //UpdateAnimations();
         }
     }
 
@@ -107,7 +139,7 @@ public class FirstPersonController : MonoBehaviour
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isJumping = true;
             isGrounded = false;
-            UpdateAnimations();
+            //UpdateAnimations();
         }
     }
 
@@ -117,18 +149,18 @@ public class FirstPersonController : MonoBehaviour
         if(isGrounded)
         {
             isCrouching = !isCrouching;
-            UpdateAnimations();
+            //UpdateAnimations();
         }
     }
 
-    void UpdateAnimations()
+    /*void UpdateAnimations()
     {
         childAnimator.SetBool("isWalking", isWalking);
         childAnimator.SetBool("isJumping", isJumping);
         childAnimator.SetBool("isGrounded", isGrounded);
         childAnimator.SetBool("isCrouching", isCrouching);
         parentAnimator.SetBool("isCrouching", isCrouching );
-    }
+    }*/
 
     public void LockCursor(bool isLocked)
     {
