@@ -87,9 +87,9 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Emote",
+                    "name": "Pause",
                     "type": "Button",
-                    "id": "f0e7a228-b918-4aed-a25b-de20c686521e",
+                    "id": "ff155347-746a-466c-bf3a-96c1dee36846",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -484,23 +484,12 @@
                 },
                 {
                     "name": "",
-                    "id": "e1bc5b93-da11-4b76-9eb0-f117df492ccf",
-                    "path": "<Keyboard>/e",
+                    "id": "23fe5894-bb1e-4b3e-aeed-274ef4e3b796",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Emote",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "96bd9b18-4c61-4289-86a1-d4513d8a64c4",
-                    "path": "<Gamepad>/dpad/down",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Emote",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

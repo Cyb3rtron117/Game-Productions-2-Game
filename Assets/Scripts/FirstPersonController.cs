@@ -50,7 +50,7 @@ public class FirstPersonController : MonoBehaviour
     {
         //parentAnimator = GetComponent<Animator>();
         //childAnimator = GetComponentInChildren<Animator>();
-        LockCursor(true);
+        LockCursor(false);
     }
     
 

@@ -22,7 +22,7 @@ public class Pickupcard : MonoBehaviour
             other.gameObject.GetComponent<Inventory>().AddCard(CardNumber, CardName);
             print("Picked up");
             InteractText.SetActive(false);
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
     private void OnTriggerEnter(Collider other)
