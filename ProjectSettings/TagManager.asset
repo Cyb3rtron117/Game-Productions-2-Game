@@ -42,6 +42,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: top
+    uniqueID: 529623821
+    locked: 0
   m_RenderingLayers:
   - Default
   - Light Layer 1

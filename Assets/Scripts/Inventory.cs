@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    public string[] playerInv = new string[6];
+    public string[] playerInv = new string[7];
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
