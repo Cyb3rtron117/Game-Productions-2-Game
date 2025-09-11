@@ -74,10 +74,16 @@ public class FirstPersonController : MonoBehaviour
 
 
         Vector2 moveInput = playerInputSys.Player.Move.ReadValue<Vector2>();
+        if (moveInput == Vector2.zero)
+        {
+            rb.linearVelocity = new Vector3 (0, rb.linearVelocity.y, 0);
+        }
+
         Vector3 moveInput3D = new Vector3(moveInput.x, 0f, moveInput.y);
 
         float panAngle = _cineCam.PanAxis.Value;
         Quaternion panRotation = Quaternion.Euler(0f, panAngle, 0f);
+
 
         Vector3 moveDir = panRotation * moveInput3D;
 
