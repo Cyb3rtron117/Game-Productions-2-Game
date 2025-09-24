@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    public string[] playerInv = new string[7];
-    public GameObject[] UICard = new GameObject[7];
+    public string[] playerInv = new string[5];
+    public GameObject[] UICard = new GameObject[5];
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

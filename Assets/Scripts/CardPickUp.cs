@@ -13,7 +13,10 @@ public class CardPickUp : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = true;
-            if (interactText != null) interactText.SetActive(true);
+            if (interactText != null)
+            {
+                interactText.SetActive(true);
+            }
         }
     }
 
@@ -22,7 +25,10 @@ public class CardPickUp : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = false;
-            if (interactText != null) interactText.SetActive(false);
+            if (interactText != null)
+            {
+                interactText.SetActive(false);
+            }
         }
     }
 
@@ -33,10 +39,15 @@ public class CardPickUp : MonoBehaviour
             
             Inventory inv = FindFirstObjectByType<Inventory>();
             if (inv != null)
+            {
                 inv.AddCard(cardIndex, cardName);
+            }
 
-            if (interactText != null) interactText.SetActive(false);
-            gameObject.SetActive(false); 
+            if (interactText != null)
+            {
+                interactText.SetActive(false);
+                gameObject.SetActive(false);
+            }
         }
     }
 }

@@ -8,8 +8,8 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 1
-    m_ConditionEvent: Locked
+  - m_ConditionMode: 2
+    m_ConditionEvent: Unlocked
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 2115431982434196445}
@@ -58,8 +58,8 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 2
-    m_ConditionEvent: Locked
+  - m_ConditionMode: 1
+    m_ConditionEvent: Unlocked
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -1164549191278680004}
@@ -111,7 +111,7 @@ AnimatorController:
   m_Name: Door_Fram
   serializedVersion: 5
   m_AnimatorParameters:
-  - m_Name: Locked
+  - m_Name: Unlocked
     m_Type: 4
     m_DefaultFloat: 0
     m_DefaultInt: 0

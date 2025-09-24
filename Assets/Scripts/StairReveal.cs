@@ -13,16 +13,23 @@ public class StairReveal : MonoBehaviour
     void Start()
     {
         isRevealed = startRevealed;
-        
+
         if (isRevealed)
+        {
             floorTransform.localRotation = Quaternion.Euler(180f, 0f, 0f);
+        }
         else
+        {
             floorTransform.localRotation = Quaternion.identity;
+        }
     }
 
     public void Reveal()
     {
-        if (isRevealed) return;
+        if (isRevealed)
+        {
+            return;
+        }
         StopAllCoroutines();
         StartCoroutine(RotateTo(180f, rotateDuration));
         isRevealed = true;
@@ -30,7 +37,10 @@ public class StairReveal : MonoBehaviour
 
     public void ResetReveal()
     {
-        if (!isRevealed) return;
+        if (!isRevealed)
+        {
+            return;
+        }
         StopAllCoroutines();
         StartCoroutine(RotateTo(0f, rotateDuration));
         isRevealed = false;

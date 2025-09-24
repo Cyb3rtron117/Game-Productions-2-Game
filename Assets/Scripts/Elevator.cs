@@ -30,7 +30,9 @@ public class Elevator : MonoBehaviour
 
             // Stop when we reach target
             if (Vector3.Distance(transform.position, target) < 0.01f)
+            {
                 isMoving = false;
+            }
         }
     }
 

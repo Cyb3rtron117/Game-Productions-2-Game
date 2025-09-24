@@ -4,25 +4,23 @@ public class DoorController : MonoBehaviour
 {
     
     public Animator doorAnimator;
-    public bool startLocked = true;
 
-    private bool locked;
+    private bool unlocked = false;
 
     void Start()
     {
-        locked = startLocked;
         UpdateDoorAnimation();
     }
 
     public void UnlockDoor()
     {
-        locked = false;
+        unlocked = true;
         UpdateDoorAnimation();
     }
 
     public void LockDoor()
     {
-        locked = true;
+        unlocked = false;
         UpdateDoorAnimation();
     }
 
@@ -30,7 +28,7 @@ public class DoorController : MonoBehaviour
     {
         if (doorAnimator != null)
         {
-            doorAnimator.SetBool("Locked", locked);
+            doorAnimator.SetBool("Unlocked", unlocked);
         }
     }
 }

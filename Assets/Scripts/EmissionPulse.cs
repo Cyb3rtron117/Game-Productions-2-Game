@@ -10,7 +10,10 @@ public class EmissionPulse : MonoBehaviour
 
     void Start()
     {
-        if (rend == null) rend = GetComponent<Renderer>();
+        if (rend == null)
+        {
+            rend = GetComponent<Renderer>();
+        }
     }
 
     void Update()

@@ -2,47 +2,30 @@ using UnityEngine;
 
 public class FallReset : MonoBehaviour
 {
-    public Transform checkpoint;   
-    public float fallTimeout = 1f; 
-
-    private float fallTimer;
-    private FirstPersonController playerController;
+    public Transform checkpoint;
+    public GameObject Player;
+    public Rigidbody playerRb;
 
     void Start()
     {
-        playerController = GetComponent<FirstPersonController>();
+
+        playerRb = Player.GetComponent<Rigidbody>();
     }
 
     void Update()
     {
-        
-        if (!playerController.isGrounded)
-        {
-            fallTimer += Time.deltaTime;
-            if (fallTimer >= fallTimeout)
-            {
-                ResetPlayer();
-            }
-        }
-        else
-        {
-            fallTimer = 0f;
-        }
+
     }
 
-    void ResetPlayer()
+    private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Player fell — resetting to checkpoint!");
-        transform.position = checkpoint.position;
-        transform.rotation = checkpoint.rotation;
+        if(other.gameObject.CompareTag("Player"))
+        {            
+            Player.transform.position = checkpoint.position;
+            Player.transform.rotation = checkpoint.rotation;
 
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
+            playerRb.linearVelocity = Vector3.zero;
+            playerRb.angularVelocity = Vector3.zero;
         }
-
-        fallTimer = 0f;
     }
 }

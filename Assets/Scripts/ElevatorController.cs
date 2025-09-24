@@ -24,13 +24,18 @@ public class ElevatorController : MonoBehaviour
 
     void Update()
     {
-        if (!isMoving) return;
+        if (!isMoving)
+        {
+            return;
+        }
 
         Vector3 target = movingUp ? endPoint.position : startPoint.position;
         transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, target) < 0.01f)
+        {
             isMoving = false;
+        }
     }
 
     public void ToggleElevator()
