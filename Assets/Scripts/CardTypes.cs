@@ -12,5 +12,5 @@ public enum ReaderAction
     UnlockDoor,
     RevealStairs,
     ControlElevator,
-    SpawnBridge
+    ExtendBridge
 }

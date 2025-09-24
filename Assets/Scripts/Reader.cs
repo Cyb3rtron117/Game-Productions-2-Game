@@ -18,7 +18,8 @@ public class Reader : MonoBehaviour
     public GameObject doorController;
     public GameObject stairReveal;
     public GameObject elevatorController;
-    public GameObject bridgeSpawner;
+    //public GameObject bridgeSpawner;
+    public GameObject bridge;
 
     [Header("UI / Feedback")]
     public GameObject InteractText;
@@ -54,9 +55,13 @@ public class Reader : MonoBehaviour
         {
             Debug.LogWarning("Reader UnlockDoor: elevatorController not assigned.");
         }
-        if (bridgeSpawner == null)
+        /*if (bridgeSpawner == null)
         {
             Debug.LogWarning("Reader UnlockDoor: bridgeSpawner not assigned.");
+        }*/
+        if (bridge == null)
+        {
+            Debug.LogWarning("Reader UnlockDoor: bridge not assigned.");
         }
     }
 
@@ -132,7 +137,7 @@ public class Reader : MonoBehaviour
 
     void OnCardAccepted()
     {
-        IsLocked = false;
+        
         if (InteractText != null)
         {
             InteractText.SetActive(false);
@@ -143,22 +148,25 @@ public class Reader : MonoBehaviour
         {
             case ReaderAction.UnlockDoor:
                 //doorController.UnlockDoor();
+                IsLocked = false;
                 doorController.GetComponent<DoorController>().UnlockDoor();
                 break;
 
             case ReaderAction.RevealStairs:
                 //stairReveal.Reveal();
+                IsLocked = false;
                 stairReveal.GetComponent<StairReveal>().Reveal();
                 break;
 
             case ReaderAction.ControlElevator:
                 //elevatorController.ToggleElevator();
-                elevatorController.GetComponent<ElevatorController>().ToggleElevator();
+                elevatorController.GetComponent<ElevatorScript>().UpdateAnim();
                 break;
 
-            case ReaderAction.SpawnBridge:
+            case ReaderAction.ExtendBridge:
                 //bridgeSpawner.SpawnBridge();
-                bridgeSpawner.GetComponent<BridgeSpawner>().SpawnBridge();
+                IsLocked = false;
+                bridge.GetComponent<Bridge>().ExtendBridge();
                 break;
         }
     }
@@ -193,11 +201,11 @@ public class Reader : MonoBehaviour
         }
         if (elevatorController != null)
         {
-            elevatorController.GetComponent<ElevatorController>().ResetElevator();
+            elevatorController.GetComponent<ElevatorScript>().UpdateAnim();
         }
-        if (bridgeSpawner != null)
+        if (bridge != null)
         {
-            bridgeSpawner.GetComponent<BridgeSpawner>().ResetSpawner();
+            bridge.GetComponent<Bridge>().RetractBridge();
         }
     }
 }
