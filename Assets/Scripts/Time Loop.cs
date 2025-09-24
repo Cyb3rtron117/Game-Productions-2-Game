@@ -13,13 +13,15 @@ public class TimeLoop : MonoBehaviour
 
     public GameObject InteractText;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
     void Start()
     {
+        this.enabled = false;
+
         timer = LoopTime;
     }
 
-    // Update is called once per frame
+    
     void FixedUpdate()
     {
         timerText.SetText("Next Loop In: " + timer.ToString("00") + "s");
@@ -42,11 +44,15 @@ public class TimeLoop : MonoBehaviour
         Player.transform.position = playerSpawn.position;
         Player.transform.rotation = playerSpawn.rotation;
 
-        foreach (GameObject cardReader in CardReaders)
+        // reset all Readers in scene
+
+        var readers = Object.FindObjectsByType<Reader>(FindObjectsSortMode.None);
+        foreach (var r in readers)
         {
-            cardReader.GetComponent<Reader>().LockDoor();
+            r.LockReader(); 
         }
 
         timer = LoopTime;
     }
+
 }

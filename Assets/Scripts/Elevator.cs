@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Elevator : MonoBehaviour
 {
-    [Header("Elevator Settings")]
+  
 
     public Transform startPoint;      
     public Transform endPoint;        
@@ -10,7 +10,7 @@ public class Elevator : MonoBehaviour
     public bool startAtTop = false;   
 
     private bool movingUp = true;
-    private bool isMoving = true;
+    private bool isMoving = false;
 
     void Start()
     {
