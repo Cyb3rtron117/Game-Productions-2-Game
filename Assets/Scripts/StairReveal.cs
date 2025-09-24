@@ -13,7 +13,7 @@ public class StairReveal : MonoBehaviour
     void Start()
     {
         isRevealed = startRevealed;
-        // ensure correct rotation at start
+        
         if (isRevealed)
             floorTransform.localRotation = Quaternion.Euler(180f, 0f, 0f);
         else

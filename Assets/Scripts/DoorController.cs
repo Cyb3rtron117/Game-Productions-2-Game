@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class DoorController : MonoBehaviour
 {
-    [Header("Door")]
+    
     public Animator doorAnimator;
     public bool startLocked = true;
 

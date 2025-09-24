@@ -4,10 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class Reader : MonoBehaviour
 {
-    [Header("Card / Action")]
+    
 
 
-    [Tooltip("Name of the card required (matches Inventory.playerInv entry).")]
 
 
     public string RequiredCard;            

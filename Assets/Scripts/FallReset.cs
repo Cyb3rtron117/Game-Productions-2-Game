@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class FallReset : MonoBehaviour
 {
-    public Transform checkpoint;   // Assign a checkpoint transform in Inspector
-    public float fallTimeout = 1f; // Time player must be ungrounded before reset
+    public Transform checkpoint;   
+    public float fallTimeout = 1f; 
 
     private float fallTimer;
     private FirstPersonController playerController;
@@ -15,7 +15,7 @@ public class FallReset : MonoBehaviour
 
     void Update()
     {
-        // If player is not grounded, start counting
+        
         if (!playerController.isGrounded)
         {
             fallTimer += Time.deltaTime;
@@ -26,7 +26,7 @@ public class FallReset : MonoBehaviour
         }
         else
         {
-            fallTimer = 0f; // Reset timer when grounded
+            fallTimer = 0f;
         }
     }
 

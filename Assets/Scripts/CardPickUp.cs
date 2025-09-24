@@ -30,13 +30,13 @@ public class CardPickUp : MonoBehaviour
     {
         if (playerInRange && FirstPersonController.IsInteracting)
         {
-            // Add card to player inventory
+            
             Inventory inv = FindFirstObjectByType<Inventory>();
             if (inv != null)
                 inv.AddCard(cardIndex, cardName);
 
             if (interactText != null) interactText.SetActive(false);
-            gameObject.SetActive(false); // Remove card from world
+            gameObject.SetActive(false); 
         }
     }
 }
