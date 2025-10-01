@@ -24,6 +24,7 @@ public class Lore : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            time = 1.5f;
             playerInRange = true;
             if (interactText != null)
             {
@@ -66,7 +67,7 @@ public class Lore : MonoBehaviour
             interactText.SetActive(false );
         }
 
-        if(LoreUI.activeSelf)
+        /*if(LoreUI.activeSelf)
         {
             if(time >= 0f)
             {
@@ -76,7 +77,7 @@ public class Lore : MonoBehaviour
             {
                 HideLore();
             }
-        }
+        }*/
     }
 
     public void ShowLore()
