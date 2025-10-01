@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class Lore : MonoBehaviour
 {
@@ -14,6 +15,10 @@ public class Lore : MonoBehaviour
     public GameObject interactText;
 
     private bool playerInRange;
+
+    public float time;
+
+    public GameObject Player;
 
     void OnTriggerEnter(Collider other)
     {
@@ -60,22 +65,36 @@ public class Lore : MonoBehaviour
             ShowLore();
             interactText.SetActive(false );
         }
+
+        if(LoreUI.activeSelf)
+        {
+            if(time >= 0f)
+            {
+                time -= Time.deltaTime;
+            }
+            else
+            {
+                HideLore();
+            }
+        }
     }
 
     public void ShowLore()
     {
         loreTextObj.SetText(LoreForCard);
         LoreUI.SetActive(true);
+        Cursor.lockState = CursorLockMode.Confined;
 
+        //Player.GetComponent<FirstPersonController>().enabled = false;
     }
     public void HideLore()
     {
+        print("hide");
         
-        LoreUI.SetActive(false);
-        if (canTurnOff)
-        {
-            this.gameObject.SetActive(false);
-        }
 
+        //Player.GetComponent<FirstPersonController>().enabled = true;
+        Cursor.lockState = CursorLockMode.Locked;
+
+        LoreUI.SetActive(false);
     }
 }

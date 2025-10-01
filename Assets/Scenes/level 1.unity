@@ -3781,6 +3781,8 @@ MonoBehaviour:
   canTurnOff: 1
   LoreForCard: some lore
   interactText: {fileID: 728537416}
+  time: 1.5
+  Player: {fileID: 490486697}
 --- !u!135 &332189152
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -5247,6 +5249,8 @@ MonoBehaviour:
   canTurnOff: 1
   LoreForCard: Cool lore
   interactText: {fileID: 728537416}
+  time: 1.5
+  Player: {fileID: 490486697}
 --- !u!135 &482641056
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -5944,6 +5948,8 @@ MonoBehaviour:
   canTurnOff: 0
   LoreForCard: 
   interactText: {fileID: 728537416}
+  time: 2
+  Player: {fileID: 490486697}
 --- !u!135 &513991795
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6027,7 +6033,7 @@ Transform:
   m_GameObject: {fileID: 513991793}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.912, y: 18.6, z: 12.43}
+  m_LocalPosition: {x: 40.912003, y: 5.6000004, z: 12.43}
   m_LocalScale: {x: 0.3, y: 0.05, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8771,6 +8777,8 @@ MonoBehaviour:
   canTurnOff: 1
   LoreForCard: Last Lore!
   interactText: {fileID: 728537416}
+  time: 1.5
+  Player: {fileID: 490486697}
 --- !u!135 &687879102
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -9476,6 +9484,8 @@ MonoBehaviour:
   canTurnOff: 1
   LoreForCard: Look! Lore
   interactText: {fileID: 728537416}
+  time: 1.5
+  Player: {fileID: 490486697}
 --- !u!135 &731142991
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -12919,6 +12929,8 @@ MonoBehaviour:
   canTurnOff: 1
   LoreForCard: more lore
   interactText: {fileID: 728537416}
+  time: 1.5
+  Player: {fileID: 490486697}
 --- !u!135 &1006212304
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -17299,6 +17311,8 @@ MonoBehaviour:
   canTurnOff: 1
   LoreForCard: Lore!
   interactText: {fileID: 728537416}
+  time: 1.5
+  Player: {fileID: 490486697}
 --- !u!135 &1380262914
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -20432,6 +20446,8 @@ MonoBehaviour:
   canTurnOff: 1
   LoreForCard: Interesting lore
   interactText: {fileID: 728537416}
+  time: 1.5
+  Player: {fileID: 490486697}
 --- !u!135 &1629808033
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -23444,6 +23460,7 @@ MonoBehaviour:
   - {fileID: 0}
   timerText: {fileID: 1451217807}
   InteractText: {fileID: 728537416}
+  LoreText: {fileID: 997453587}
 --- !u!114 &1940661144
 MonoBehaviour:
   m_ObjectHideFlags: 0
