@@ -1844,7 +1844,7 @@ GameObject:
   - component: {fileID: 191168401}
   m_Layer: 0
   m_Name: Card Chip Red
-  m_TagString: Untagged
+  m_TagString: Card
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1901,6 +1901,7 @@ MonoBehaviour:
   cardIndex: 0
   cardName: Red
   interactText: {fileID: 728537416}
+  playerHand: {fileID: 1900657820}
 --- !u!114 &191168402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5464,6 +5465,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1900657820}
   - {fileID: 171839607}
   m_Father: {fileID: 662387381}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5685,6 +5687,12 @@ MonoBehaviour:
   - {fileID: 832699167}
   - {fileID: 1869470217}
   - {fileID: 1702976680}
+  PhysicalCard:
+  - {fileID: 191168397}
+  - {fileID: 0}
+  - {fileID: 918733058}
+  - {fileID: 564781422}
+  - {fileID: 638700693}
 --- !u!136 &490486707
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6586,7 +6594,7 @@ GameObject:
   - component: {fileID: 564781426}
   m_Layer: 0
   m_Name: Card Chip Purple
-  m_TagString: Untagged
+  m_TagString: Card
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6657,6 +6665,7 @@ MonoBehaviour:
   cardIndex: 3
   cardName: Purple
   interactText: {fileID: 728537416}
+  playerHand: {fileID: 1900657820}
 --- !u!1001 &567593925
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7892,7 +7901,7 @@ GameObject:
   - component: {fileID: 638700694}
   m_Layer: 0
   m_Name: Card Chip Black
-  m_TagString: Untagged
+  m_TagString: Card
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7912,6 +7921,7 @@ MonoBehaviour:
   cardIndex: 4
   cardName: Black
   interactText: {fileID: 728537416}
+  playerHand: {fileID: 1900657820}
 --- !u!114 &638700695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11994,7 +12004,7 @@ GameObject:
   - component: {fileID: 918733063}
   m_Layer: 0
   m_Name: Card Chip Green
-  m_TagString: Untagged
+  m_TagString: Card
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12065,6 +12075,7 @@ MonoBehaviour:
   cardIndex: 2
   cardName: Green
   interactText: {fileID: 728537416}
+  playerHand: {fileID: 1900657820}
 --- !u!1001 &920923096
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23022,6 +23033,37 @@ Transform:
   - {fileID: 804497640}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1900657819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1900657820}
+  m_Layer: 0
+  m_Name: PlayerHand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1900657820
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900657819}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.14998335, y: 0.6472667, z: -0.6910173, w: 0.2846856}
+  m_LocalPosition: {x: -0.9700012, y: 1.4530008, z: 0.6500015}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 490486700}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1902363097
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25890,8 +25932,8 @@ SceneRoots:
   - {fileID: 1656712287}
   - {fileID: 891105871}
   - {fileID: 1652945658}
-  - {fileID: 918733061}
   - {fileID: 191168400}
+  - {fileID: 918733061}
   - {fileID: 564781423}
   - {fileID: 638700697}
   - {fileID: 1609259080}

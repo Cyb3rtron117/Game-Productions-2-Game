@@ -20,7 +20,9 @@ public class end : MonoBehaviour
     {
         if(other.gameObject.tag == "Player")
         {
+            Cursor.lockState = CursorLockMode.Confined;
             canvas.GetComponent<SceneLoad>().loadEnd();
+
         }
     }
 }
