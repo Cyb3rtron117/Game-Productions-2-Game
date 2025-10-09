@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TimeLoop : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class TimeLoop : MonoBehaviour
     public TMP_Text timerText; //the text box to be used
 
     public GameObject InteractText;
+
+    public GameObject LoreText;
 
     
     void Start()
@@ -39,10 +42,16 @@ public class TimeLoop : MonoBehaviour
 
     public void ResetLoop()
     {
+        Cursor.lockState = CursorLockMode.Locked;
+
         InteractText.SetActive(false);
+        LoreText.SetActive(false);
 
         Player.transform.position = playerSpawn.position;
         Player.transform.rotation = playerSpawn.rotation;
+
+        Player.GetComponent<PlayerInput>().enabled = true;
+        Player.GetComponent<FirstPersonController>().enabled = true;
 
         // reset all Readers in scene
 

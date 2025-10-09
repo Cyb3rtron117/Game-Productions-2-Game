@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Splines.Interpolators;
 
 public class CardPickUp : MonoBehaviour
 {
@@ -7,6 +9,10 @@ public class CardPickUp : MonoBehaviour
     public GameObject interactText;
 
     private bool playerInRange;
+
+    public Transform playerHand;
+    public Transform cardLocation;
+    bool isMovingToPlayer = false;
 
     void OnTriggerEnter(Collider other)
     {
@@ -17,6 +23,11 @@ public class CardPickUp : MonoBehaviour
             {
                 interactText.SetActive(true);
             }
+        }
+
+        if(other.CompareTag("Card") && isMovingToPlayer)
+        {
+            Debug.Log("drop other card");
         }
     }
 
@@ -36,18 +47,32 @@ public class CardPickUp : MonoBehaviour
     {
         if (playerInRange && FirstPersonController.IsInteracting)
         {
-            
-            Inventory inv = FindFirstObjectByType<Inventory>();
+            isMovingToPlayer = true;
+
+            this.gameObject.transform.SetParent(cardLocation, true);
+
+
+
+
+
+            /*Inventory inv = FindFirstObjectByType<Inventory>();
             if (inv != null)
             {
-                inv.AddCard(cardIndex, cardName);
+                //inv.AddCard(cardIndex, cardName);
+                inv.AddCardToInv(cardName);
             }
 
             if (interactText != null)
             {
                 interactText.SetActive(false);
                 gameObject.SetActive(false);
-            }
+            }*/
+        }
+        if (isMovingToPlayer)
+        {
+            transform.position = Vector3.Lerp(transform.position, playerHand.position, Time.time);
+            transform.rotation = Quaternion.Lerp(transform.rotation, playerHand.rotation, Time.time);
+            
         }
     }
 }

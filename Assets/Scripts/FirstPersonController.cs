@@ -50,7 +50,6 @@ public class FirstPersonController : MonoBehaviour
     {
         //parentAnimator = GetComponent<Animator>();
         //childAnimator = GetComponentInChildren<Animator>();
-        LockCursor(false);
     }
     
 
@@ -167,16 +166,4 @@ public class FirstPersonController : MonoBehaviour
         childAnimator.SetBool("isCrouching", isCrouching);
         parentAnimator.SetBool("isCrouching", isCrouching );
     }*/
-
-    public void LockCursor(bool isLocked)
-    {
-        if(isLocked)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-        }
-        else
-        {
-            Cursor.lockState = CursorLockMode.Confined;
-        }
-    }
 }
