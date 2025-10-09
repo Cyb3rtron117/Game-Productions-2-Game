@@ -1902,6 +1902,7 @@ MonoBehaviour:
   cardName: Red
   interactText: {fileID: 728537416}
   playerHand: {fileID: 1900657820}
+  cardLocation: {fileID: 0}
 --- !u!114 &191168402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4430,7 +4431,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &410087040
 Light:
   m_ObjectHideFlags: 0
@@ -6666,6 +6667,7 @@ MonoBehaviour:
   cardName: Purple
   interactText: {fileID: 728537416}
   playerHand: {fileID: 1900657820}
+  cardLocation: {fileID: 0}
 --- !u!1001 &567593925
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7922,6 +7924,7 @@ MonoBehaviour:
   cardName: Black
   interactText: {fileID: 728537416}
   playerHand: {fileID: 1900657820}
+  cardLocation: {fileID: 0}
 --- !u!114 &638700695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12076,6 +12079,7 @@ MonoBehaviour:
   cardName: Green
   interactText: {fileID: 728537416}
   playerHand: {fileID: 1900657820}
+  cardLocation: {fileID: 0}
 --- !u!1001 &920923096
 PrefabInstance:
   m_ObjectHideFlags: 0
