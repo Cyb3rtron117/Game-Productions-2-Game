@@ -16,7 +16,7 @@ public class TimeLoop : MonoBehaviour
     
     void Start()
     {
-        //this.enabled = false;
+        this.enabled = false;
 
         timer = LoopTime;
     }
