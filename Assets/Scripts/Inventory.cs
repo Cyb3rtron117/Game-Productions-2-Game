@@ -8,7 +8,6 @@ public class Inventory : MonoBehaviour
     public GameObject CardHeld;
 
     public List<GameObject> UICard = new List<GameObject> (5);
-    public List<GameObject> PhysicalCard = new List<GameObject>(5);
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

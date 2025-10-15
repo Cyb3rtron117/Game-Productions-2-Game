@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class FallReset : MonoBehaviour
 {
@@ -6,21 +7,17 @@ public class FallReset : MonoBehaviour
     public GameObject Player;
     public Rigidbody playerRb;
 
+
     void Start()
     {
-
         playerRb = Player.GetComponent<Rigidbody>();
     }
 
-    void Update()
-    {
 
-    }
-
-    private void OnTriggerEnter(Collider other)
+    private void OnCollisionEnter(Collision collision)
     {
-        if(other.gameObject.CompareTag("Player"))
-        {            
+        if (collision.gameObject.CompareTag("Player"))
+        {
             Player.transform.position = checkpoint.position;
             Player.transform.rotation = checkpoint.rotation;
 

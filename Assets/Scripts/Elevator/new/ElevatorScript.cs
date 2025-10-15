@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ElevatorScript : MonoBehaviour
@@ -5,9 +6,16 @@ public class ElevatorScript : MonoBehaviour
     public Animator anim;
 
     public bool isUp = true;
+
+    public List<GameObject> ObjectsInside = new List<GameObject>();
+
+    public GameObject hand;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        ObjectsInside.Clear();
+
         if(anim == null)
         {
             anim = GetComponent<Animator>();
@@ -40,6 +48,7 @@ public class ElevatorScript : MonoBehaviour
         {
             anim.SetTrigger("Up");
         }
+        ObjectsInside.Clear();
     }
 
     public void ElevStateDown() //method to access form animator to set elevator's state to down

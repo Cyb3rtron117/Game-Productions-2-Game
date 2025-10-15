@@ -10,7 +10,6 @@ public class Reader : MonoBehaviour
 
    
     public GameObject doorController;
-    public GameObject stairReveal;
     public GameObject elevatorController;
     //public GameObject bridgeSpawner;
     public GameObject bridge;
@@ -43,10 +42,6 @@ public class Reader : MonoBehaviour
         {
             Debug.LogWarning("Reader UnlockDoor: DoorController not assigned.");
         }
-        if (stairReveal == null)
-        {
-            Debug.LogWarning("Reader UnlockDoor: stairReveal not assigned.");
-        }
         if (elevatorController == null)
         {
             Debug.LogWarning("Reader UnlockDoor: elevatorController not assigned.");
@@ -63,7 +58,15 @@ public class Reader : MonoBehaviour
 
     private void Update()
     {
-        
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            _interacting = true;
+        }
+
+        else if (Input.GetKeyUp(KeyCode.E))
+        {
+            _interacting = false;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
@@ -102,15 +105,7 @@ public class Reader : MonoBehaviour
     private void OnTriggerStay(Collider other)
     {
 
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            _interacting = true;
-        }
-
-        if (Input.GetKeyUp(KeyCode.E))
-        {
-            _interacting = false;
-        }
+        
 
         if (other.gameObject.CompareTag("Player") && _interacting)
         {
@@ -118,7 +113,6 @@ public class Reader : MonoBehaviour
             {
                 print("unlocked");
             }
-            print("what");
            
             var inv = other.gameObject.GetComponent<Inventory>();
             if (inv == null)

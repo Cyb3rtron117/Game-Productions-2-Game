@@ -213,10 +213,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2109583733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &10101996
 MonoBehaviour:
@@ -817,7 +817,6 @@ MonoBehaviour:
   RequiredCard: Green
   action: 1
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 891105870}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -1283,10 +1282,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1512085062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &110652339
 MonoBehaviour:
@@ -2452,7 +2451,9 @@ GameObject:
   - component: {fileID: 237721416}
   - component: {fileID: 237721415}
   - component: {fileID: 237721414}
-  m_Layer: 0
+  - component: {fileID: 237721420}
+  - component: {fileID: 237721421}
+  m_Layer: 6
   m_Name: Card Chip Black
   m_TagString: Card
   m_Icon: {fileID: 0}
@@ -2485,7 +2486,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!65 &237721415
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2499,13 +2500,13 @@ BoxCollider:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.27, y: 0.31, z: 0.05}
+  m_Size: {x: 0.3, y: 0.35, z: 0.07}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!135 &237721416
 SphereCollider:
@@ -2587,6 +2588,40 @@ Transform:
   - {fileID: 640734835}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &237721420
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237721413}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  m_LayerOverridePriority: 1
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.6, y: 0.6, z: 0.6}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &237721421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 237721413}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d3ea61a4168d84085535d1e3e562b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tpPos: {fileID: 1978538474}
 --- !u!1001 &238536789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3058,7 +3093,6 @@ MonoBehaviour:
   RequiredCard: Green
   action: 1
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 891105870}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -4799,7 +4833,9 @@ GameObject:
   - component: {fileID: 458163834}
   - component: {fileID: 458163833}
   - component: {fileID: 458163832}
-  m_Layer: 0
+  - component: {fileID: 458163838}
+  - component: {fileID: 458163839}
+  m_Layer: 6
   m_Name: Card Chip Red
   m_TagString: Card
   m_Icon: {fileID: 0}
@@ -4832,7 +4868,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!65 &458163833
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4846,13 +4882,13 @@ BoxCollider:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.27, y: 0.31, z: 0.05}
+  m_Size: {x: 0.3, y: 0.35, z: 0.07}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!135 &458163834
 SphereCollider:
@@ -4934,6 +4970,40 @@ Transform:
   - {fileID: 1005371435}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &458163838
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458163831}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  m_LayerOverridePriority: 1
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.6, y: 0.6, z: 0.6}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &458163839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458163831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d3ea61a4168d84085535d1e3e562b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tpPos: {fileID: 1551125929}
 --- !u!1001 &458319690
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5106,7 +5176,6 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 1872282397}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -5858,12 +5927,6 @@ MonoBehaviour:
   - {fileID: 832699167}
   - {fileID: 1869470217}
   - {fileID: 1702976680}
-  PhysicalCard:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!136 &490486707
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -7232,7 +7295,9 @@ GameObject:
   - component: {fileID: 601752742}
   - component: {fileID: 601752741}
   - component: {fileID: 601752740}
-  m_Layer: 0
+  - component: {fileID: 601752746}
+  - component: {fileID: 601752747}
+  m_Layer: 6
   m_Name: Card Chip Green
   m_TagString: Card
   m_Icon: {fileID: 0}
@@ -7265,7 +7330,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!65 &601752741
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7279,13 +7344,13 @@ BoxCollider:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.27, y: 0.31, z: 0.05}
+  m_Size: {x: 0.3, y: 0.35, z: 0.07}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!135 &601752742
 SphereCollider:
@@ -7359,14 +7424,48 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 601752739}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -41.5, y: 1.5, z: 28}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1002505958}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!65 &601752746
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 601752739}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  m_LayerOverridePriority: 1
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.6, y: 0.6, z: 0.6}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &601752747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 601752739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d3ea61a4168d84085535d1e3e562b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tpPos: {fileID: 64091084}
 --- !u!4 &610971446 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8394146240896054493, guid: cd0ce379e05cdd546b4c9956c6d95e50, type: 3}
@@ -8023,7 +8122,7 @@ GameObject:
   - component: {fileID: 640734835}
   - component: {fileID: 640734838}
   - component: {fileID: 640734837}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Chip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8130,10 +8229,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1512085062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 155, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &644315684
 MonoBehaviour:
@@ -8222,7 +8321,6 @@ MonoBehaviour:
   RequiredCard: Purple
   action: 2
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
   bridge: {fileID: 94702746}
   InteractText: {fileID: 728537416}
@@ -9928,7 +10026,9 @@ GameObject:
   - component: {fileID: 749109664}
   - component: {fileID: 749109663}
   - component: {fileID: 749109662}
-  m_Layer: 0
+  - component: {fileID: 749109668}
+  - component: {fileID: 749109669}
+  m_Layer: 6
   m_Name: Card Chip Purple
   m_TagString: Card
   m_Icon: {fileID: 0}
@@ -9961,7 +10061,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!65 &749109663
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9975,13 +10075,13 @@ BoxCollider:
     m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 128
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.27, y: 0.31, z: 0.05}
+  m_Size: {x: 0.3, y: 0.35, z: 0.07}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!135 &749109664
 SphereCollider:
@@ -10063,6 +10163,40 @@ Transform:
   - {fileID: 1326117293}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &749109668
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749109661}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  m_LayerOverridePriority: 1
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.6, y: 0.6, z: 0.6}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &749109669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749109661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0d3ea61a4168d84085535d1e3e562b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tpPos: {fileID: 344425816}
 --- !u!1001 &777290652
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11024,10 +11158,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1512085062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 260, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &832699169
 MonoBehaviour:
@@ -12073,7 +12207,9 @@ GameObject:
   - component: {fileID: 891105871}
   - component: {fileID: 891105873}
   - component: {fileID: 891105874}
-  m_Layer: 0
+  - component: {fileID: 891105876}
+  - component: {fileID: 891105877}
+  m_Layer: 7
   m_Name: Elevator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12140,6 +12276,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   anim: {fileID: 891105873}
   isUp: 1
+  ObjectsInside: []
+  hand: {fileID: 688225140}
+--- !u!65 &891105876
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891105870}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  m_LayerOverridePriority: 1
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 11.72435, y: 1, z: 9.257402}
+  m_Center: {x: 0, y: 8.29, z: -1.2108574}
+--- !u!54 &891105877
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891105870}
+  serializedVersion: 4
+  m_Mass: 0.0000001
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 112
+  m_CollisionDetection: 0
 --- !u!1001 &897097859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13027,7 +13213,6 @@ MonoBehaviour:
   RequiredCard: Black
   action: 0
   doorController: {fileID: 1310780750}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -13227,7 +13412,7 @@ GameObject:
   - component: {fileID: 1002505958}
   - component: {fileID: 1002505961}
   - component: {fileID: 1002505960}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Chip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13313,7 +13498,7 @@ GameObject:
   - component: {fileID: 1005371435}
   - component: {fileID: 1005371438}
   - component: {fileID: 1005371437}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Chip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14080,7 +14265,6 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 1381579932}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -14443,7 +14627,6 @@ MonoBehaviour:
   RequiredCard: Green
   action: 1
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 891105870}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -15461,10 +15644,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2109583733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 155, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1232580768
 MonoBehaviour:
@@ -17166,7 +17349,7 @@ GameObject:
   - component: {fileID: 1326117293}
   - component: {fileID: 1326117296}
   - component: {fileID: 1326117295}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Chip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18328,7 +18511,6 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 182335408}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -18898,10 +19080,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2109583733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 260, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1445864070
 MonoBehaviour:
@@ -19317,7 +19499,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -19874,7 +20056,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1512085062
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19972,7 +20154,6 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 877878921}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -20137,7 +20318,6 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 228173526}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -20726,10 +20906,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2109583733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 365, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1596219332
 MonoBehaviour:
@@ -21839,10 +22019,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2109583733}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 470, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1676500425
 MonoBehaviour:
@@ -22329,10 +22509,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1512085062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 470, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1708516437
 GameObject:
@@ -22383,7 +22563,6 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 975431357}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
   bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
@@ -22634,9 +22813,10 @@ GameObject:
   - component: {fileID: 1767836849}
   - component: {fileID: 1767836848}
   - component: {fileID: 1767836847}
+  - component: {fileID: 1767836852}
   m_Layer: 0
   m_Name: Fall reset
-  m_TagString: Untagged
+  m_TagString: FallReset
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -22666,12 +22846,12 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -22745,6 +22925,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 662387381}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &1767836852
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1767836846}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 126
+  m_CollisionDetection: 0
 --- !u!1001 &1772134652
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23529,10 +23736,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1512085062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 365, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1869470219
 MonoBehaviour:
@@ -24194,6 +24401,10 @@ MonoBehaviour:
   timerText: {fileID: 1451217807}
   InteractText: {fileID: 728537416}
   LoreText: {fileID: 997453587}
+  card1: {fileID: 601752739}
+  card2: {fileID: 458163831}
+  card3: {fileID: 749109661}
+  card4: {fileID: 237721413}
 --- !u!114 &1940661144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25991,7 +26202,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2109583733
 RectTransform:
   m_ObjectHideFlags: 0

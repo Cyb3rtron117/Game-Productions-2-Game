@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class TimeLoop : MonoBehaviour
 {
@@ -16,7 +17,12 @@ public class TimeLoop : MonoBehaviour
 
     public GameObject LoreText;
 
-    
+
+    public GameObject card1;
+    public GameObject card2;
+    public GameObject card3;
+    public GameObject card4;
+
     void Start()
     {
         //this.enabled = false;
@@ -62,6 +68,22 @@ public class TimeLoop : MonoBehaviour
         }
 
         timer = LoopTime;
+
+        
+        card1.GetComponent<CardPickUp>().DropCard();
+        card1.GetComponent<ResetCards>().ResetCard();
+
+        card2.GetComponent<CardPickUp>().DropCard();
+        card2.GetComponent<ResetCards>().ResetCard();
+
+        card3.GetComponent<CardPickUp>().DropCard();
+        card3.GetComponent<ResetCards>().ResetCard();
+
+        card4.GetComponent<CardPickUp>().DropCard();
+        card4.GetComponent<ResetCards>().ResetCard();
+
+
+
     }
 
 }
