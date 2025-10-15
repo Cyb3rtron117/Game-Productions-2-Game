@@ -10,7 +10,6 @@ public enum CardColor
 public enum ReaderAction
 {
     UnlockDoor,
-    RevealStairs,
     ControlElevator,
     ExtendBridge
 }

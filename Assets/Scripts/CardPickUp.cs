@@ -108,7 +108,16 @@ public class CardPickUp : MonoBehaviour
 
             Player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
         }
-        
+
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            Player.GetComponent<Inventory>().playerInv = null;
+            Player.GetComponent<Inventory>().CardHeld = null;
+
+            timeElapsed = 0f;
+            DropCard();
+        }
+
     }
 
     public void DropCard()

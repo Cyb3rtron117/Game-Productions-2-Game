@@ -29,6 +29,7 @@ public class FirstPersonController : MonoBehaviour
     public CinemachinePanTilt _cineCam;
 
     public static bool IsInteracting = false; //bool for cards to check if player is pressing interact
+    [SerializeField] private bool _isInteracting = false;
 
     void Awake()
     {
@@ -55,7 +56,7 @@ public class FirstPersonController : MonoBehaviour
     private void Update()
     {
         //check if interacting
-        if (playerInputSys.Player.Interact.WasPressedThisFrame())
+        /*if (playerInputSys.Player.Interact.WasPressedThisFrame())
         {
             IsInteracting = true;
         }
@@ -70,7 +71,29 @@ public class FirstPersonController : MonoBehaviour
             gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().timeElapsed = 0f;
             gameObject.GetComponent<Inventory>().playerInv = null;
             gameObject.GetComponent<Inventory>().CardHeld = null;
+        }*/
+
+        
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            print("hmm");
+            IsInteracting = true;
         }
+        else
+        {
+            IsInteracting = false;
+        }
+        _isInteracting = IsInteracting;
+
+        //if (Input.GetKeyDown(KeyCode.Q))
+        //{
+        //    gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().DropCard();
+        //    gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().timeElapsed = 0f;
+
+
+        //    gameObject.GetComponent<Inventory>().playerInv = null;
+        //    gameObject.GetComponent<Inventory>().CardHeld = null;
+        //}
     }
 
     // Update is called once per frame

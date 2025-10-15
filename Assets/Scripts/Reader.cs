@@ -5,16 +5,10 @@ using UnityEngine;
 public class Reader : MonoBehaviour
 {
     
-
-
-
-
     public string RequiredCard;            
     public ReaderAction action = ReaderAction.UnlockDoor;
 
    
-
-
     public GameObject doorController;
     public GameObject stairReveal;
     public GameObject elevatorController;
@@ -29,10 +23,12 @@ public class Reader : MonoBehaviour
     [Header("State")]
     public bool IsLocked = true;
 
+    [SerializeField] private bool _interacting = false;
+
     void Start()
     {
 
-        if (IsLocked == false)
+        if (!IsLocked)
         {
             IsLocked = true;
         }
@@ -63,6 +59,11 @@ public class Reader : MonoBehaviour
         {
             Debug.LogWarning("Reader UnlockDoor: bridge not assigned.");
         }
+    }
+
+    private void Update()
+    {
+        
     }
 
     private void OnTriggerEnter(Collider other)
@@ -100,15 +101,26 @@ public class Reader : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        
-        if (other.CompareTag("Player") && FirstPersonController.IsInteracting)
-        {
-            if (!IsLocked)
-            {
-                return;
-            }
 
-            var inv = other.GetComponent<Inventory>();
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            _interacting = true;
+        }
+
+        if (Input.GetKeyUp(KeyCode.E))
+        {
+            _interacting = false;
+        }
+
+        if (other.gameObject.CompareTag("Player") && _interacting)
+        {
+            if(!IsLocked)
+            {
+                print("unlocked");
+            }
+            print("what");
+           
+            var inv = other.gameObject.GetComponent<Inventory>();
             if (inv == null)
             {
                 Debug.LogWarning("Reader: Player has no Inventory component.");
@@ -152,11 +164,6 @@ public class Reader : MonoBehaviour
                 doorController.GetComponent<DoorController>().UnlockDoor();
                 break;
 
-            case ReaderAction.RevealStairs:
-                //stairReveal.Reveal();
-                IsLocked = false;
-                stairReveal.GetComponent<StairReveal>().Reveal();
-                break;
 
             case ReaderAction.ControlElevator:
                 //elevatorController.ToggleElevator();
@@ -194,10 +201,6 @@ public class Reader : MonoBehaviour
         if (doorController != null)
         {
             doorController.GetComponent<DoorController>().LockDoor();
-        }
-        if (stairReveal != null)
-        {
-            stairReveal.GetComponent<StairReveal>().ResetReveal();
         }
         if (elevatorController != null)
         {
