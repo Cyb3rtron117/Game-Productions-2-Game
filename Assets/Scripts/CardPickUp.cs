@@ -107,6 +107,8 @@ public class CardPickUp : MonoBehaviour
             gameObject.transform.SetParent(cardLocation, true);
 
             Player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
+
+            AudioManager.Instance?.PlaySFX(AudioManager.Instance.cardPickUpClip, 0.9f);
         }
 
         if (Input.GetKeyDown(KeyCode.Q))
@@ -129,5 +131,7 @@ public class CardPickUp : MonoBehaviour
         gameObject.transform.SetParent(null, true);
         
         isHeld = false;
+
+        AudioManager.Instance?.PlaySFX(AudioManager.Instance.cardDropClip, 0.9f);
     }
 }

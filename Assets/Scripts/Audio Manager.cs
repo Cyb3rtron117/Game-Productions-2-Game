@@ -1,8 +1,14 @@
 using UnityEngine;
 
+
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
+
+    //Card References
+
+    public AudioClip cardPickUpClip;
+    public AudioClip cardDropClip;
 
     // Door References
 
@@ -10,7 +16,6 @@ public class AudioManager : MonoBehaviour
     public AudioClip doorLockClip;
     public AudioClip doorOpenClip;
     public AudioClip doorCloseClip;
-
     private AudioSource sfxSource;
 
     void Awake()
