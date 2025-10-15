@@ -2,8 +2,16 @@ using UnityEngine;
 
 
 public class AudioManager : MonoBehaviour
-{
+{   
+    // Music References
     public static AudioManager Instance;
+    public AudioClip backgroundMusic;
+    public AudioSource musicSource;
+    [Range(0f, 1f)] public float musicVolume = 0.5f;
+    [Range(0f, 1f)]
+    public float sfxVolume = 0.8f;
+
+
 
     //Card References
 
@@ -17,6 +25,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip doorOpenClip;
     public AudioClip doorCloseClip;
     private AudioSource sfxSource;
+    
 
     void Awake()
     {
@@ -34,6 +43,19 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        if (backgroundMusic != null)
+        {
+            PlayMusic(backgroundMusic);
+        }
+
+    }
+    public void PlayMusic(AudioClip clip)
+    {
+        if (clip == null) return;
+        musicSource.clip = clip;
+        musicSource.volume = musicVolume;
+        musicSource.loop = true;
+        musicSource.Play();
     }
 
     public void PlaySFX(AudioClip clip, float volume = 1f)
