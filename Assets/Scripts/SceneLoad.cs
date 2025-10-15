@@ -26,6 +26,11 @@ public class SceneLoad : MonoBehaviour
         Application.Quit();
     }
 
+    public void LoadTutorial()
+    {
+        StartCoroutine(LoadNextLevel(3));
+    }
+
     IEnumerator LoadNextLevel(int LevelIndex)
     {
         transition.SetTrigger("Start");
