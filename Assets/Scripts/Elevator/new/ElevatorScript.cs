@@ -36,17 +36,23 @@ public class ElevatorScript : MonoBehaviour
 
     public void ResetElev()
     {
-        anim.SetTrigger("Up");
-        isUp = true;
+        if(!isUp)
+        {
+            anim.SetTrigger("Up");
+        }
     }
 
     public void ElevStateDown() //method to access form animator to set elevator's state to down
     {
         isUp = false;
+        anim.ResetTrigger("Up");
+        anim.ResetTrigger("Down");
     }
 
     public void ElevStateUp() //method to access form animator to set elevator's state to up
     {
         isUp = true;
+        anim.ResetTrigger("Down");
+        anim.ResetTrigger("Up");
     }
 }

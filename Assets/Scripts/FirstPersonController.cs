@@ -51,21 +51,32 @@ public class FirstPersonController : MonoBehaviour
         //parentAnimator = GetComponent<Animator>();
         //childAnimator = GetComponentInChildren<Animator>();
     }
-    
 
-    // Update is called once per frame
-    void FixedUpdate()
+    private void Update()
     {
         //check if interacting
         if (playerInputSys.Player.Interact.WasPressedThisFrame())
         {
-            print("hi");
             IsInteracting = true;
         }
         else
         {
             IsInteracting = false;
         }
+
+        if(playerInputSys.Player.Drop.WasPressedThisFrame() )
+        {
+            gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().DropCard();
+            gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().timeElapsed = 0f;
+            gameObject.GetComponent<Inventory>().playerInv = null;
+            gameObject.GetComponent<Inventory>().CardHeld = null;
+        }
+    }
+
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+        
 
         //sprinting
         if (playerInputSys.Player.Sprint.IsPressed())
@@ -170,10 +181,4 @@ public class FirstPersonController : MonoBehaviour
         parentAnimator.SetBool("isCrouching", isCrouching );
     }*/
 
-    public void OnDrop()
-    {
-        GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().DropCard();
-        GetComponent<Inventory>().playerInv = null;
-        GetComponent<Inventory>().CardHeld = null;
-    }
 }

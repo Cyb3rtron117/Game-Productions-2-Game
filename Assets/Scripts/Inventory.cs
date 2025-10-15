@@ -40,5 +40,7 @@ public class Inventory : MonoBehaviour
     {
         playerInv = cardName;
         CardHeld = card;
+
+        print(playerInv + " , " + CardHeld);
     }
 }

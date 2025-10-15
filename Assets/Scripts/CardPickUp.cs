@@ -25,7 +25,7 @@ public class CardPickUp : MonoBehaviour
 
     public bool isHeld = false;
 
-    public GameObject player;
+    public GameObject Player;
 
     bool otherCard = false;
 
@@ -47,7 +47,7 @@ public class CardPickUp : MonoBehaviour
             {
                 other.gameObject.GetComponent<CardPickUp>().DropCard();
 
-                Debug.Log("drop other card");
+                //Debug.Log("drop other card");
             }
         }
 
@@ -82,22 +82,8 @@ public class CardPickUp : MonoBehaviour
             rb = GetComponent<Rigidbody>();
         }
     }
-    void FixedUpdate()
+    void Update()
     {
-        if (playerInRange && FirstPersonController.IsInteracting)
-        {
-            isHeld = true;
-            isMovingToPlayer = true;
-            rb.isKinematic = true;
-            
-
-            if(player != null)
-            {
-                player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
-            }
-
-            gameObject.transform.SetParent(cardLocation, true);
-        }
         if (isMovingToPlayer)
         {
             if (timeElapsed < lerpDuration)
@@ -109,10 +95,20 @@ public class CardPickUp : MonoBehaviour
             else
             {
                 isMovingToPlayer = false; // Stop lerping
-            }  
-
-
+            }
         }
+
+        if (playerInRange && FirstPersonController.IsInteracting && !isHeld)
+        {
+            isHeld = true;
+            isMovingToPlayer = true;
+            rb.isKinematic = true;
+            
+            gameObject.transform.SetParent(cardLocation, true);
+
+            Player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
+        }
+        
     }
 
     public void DropCard()

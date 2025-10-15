@@ -2517,7 +2517,7 @@ MonoBehaviour:
   lerpDuration: 1
   timeElapsed: 0
   isHeld: 0
-  player: {fileID: 490486697}
+  Player: {fileID: 490486697}
 --- !u!135 &237721418
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -4832,7 +4832,7 @@ MonoBehaviour:
   lerpDuration: 1
   timeElapsed: 0
   isHeld: 0
-  player: {fileID: 490486697}
+  Player: {fileID: 490486697}
 --- !u!135 &458163836
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -5279,7 +5279,7 @@ GameObject:
   - component: {fileID: 467721384}
   - component: {fileID: 467721383}
   m_Layer: 0
-  m_Name: Card Chip Red (1)
+  m_Name: Card Chip Red (2)
   m_TagString: Card
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5375,7 +5375,7 @@ MonoBehaviour:
   lerpDuration: 1
   timeElapsed: 0
   isHeld: 0
-  player: {fileID: 490486697}
+  Player: {fileID: 490486697}
 --- !u!135 &467721388
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -5934,6 +5934,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerInv: 
+  CardHeld: {fileID: 0}
   UICard:
   - {fileID: 110652337}
   - {fileID: 644315682}
@@ -7520,7 +7521,7 @@ MonoBehaviour:
   lerpDuration: 1
   timeElapsed: 0
   isHeld: 0
-  player: {fileID: 490486697}
+  Player: {fileID: 490486697}
 --- !u!135 &601752744
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -10233,7 +10234,7 @@ MonoBehaviour:
   lerpDuration: 1
   timeElapsed: 0
   isHeld: 0
-  player: {fileID: 490486697}
+  Player: {fileID: 490486697}
 --- !u!135 &749109666
 SphereCollider:
   m_ObjectHideFlags: 0
