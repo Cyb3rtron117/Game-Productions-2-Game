@@ -7,8 +7,6 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance;
     public AudioClip backgroundMusic;
     public AudioSource musicSource;
-    [Range(0f, 1f)] public float musicVolume = 0.5f;
-    [Range(0f, 1f)]
     public float sfxVolume = 0.8f;
 
 
@@ -53,7 +51,6 @@ public class AudioManager : MonoBehaviour
     {
         if (clip == null) return;
         musicSource.clip = clip;
-        musicSource.volume = musicVolume;
         musicSource.loop = true;
         musicSource.Play();
     }
