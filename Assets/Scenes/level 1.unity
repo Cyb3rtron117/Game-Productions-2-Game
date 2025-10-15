@@ -17861,7 +17861,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardPickUpClip: {fileID: 8300000, guid: c37a29385fa3c9d44a74feafb366f952, type: 3}
-  cardDropClip: {fileID: 0}
+  cardDropClip: {fileID: 8300000, guid: 7e0e8128efcc1f04499fc4a0463b1892, type: 3}
   doorUnlockClip: {fileID: 8300000, guid: 4d035990d8e063847acd9dfd2c492f49, type: 3}
   doorLockClip: {fileID: 8300000, guid: 4d035990d8e063847acd9dfd2c492f49, type: 3}
   doorOpenClip: {fileID: 0}
