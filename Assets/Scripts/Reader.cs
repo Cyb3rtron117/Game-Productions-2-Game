@@ -116,7 +116,7 @@ public class Reader : MonoBehaviour
             }
 
             
-            bool hasCard = inv.playerInv.Contains(RequiredCard);
+            bool hasCard = (inv.playerInv == RequiredCard) ? true : false;
 
             
             if (hasCard)
@@ -201,7 +201,7 @@ public class Reader : MonoBehaviour
         }
         if (elevatorController != null)
         {
-            elevatorController.GetComponent<ElevatorScript>().UpdateAnim();
+            elevatorController.GetComponent<ElevatorScript>().ResetElev();
         }
         if (bridge != null)
         {

@@ -56,8 +56,19 @@ public class FirstPersonController : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        //check if interacting
+        if (playerInputSys.Player.Interact.WasPressedThisFrame())
+        {
+            print("hi");
+            IsInteracting = true;
+        }
+        else
+        {
+            IsInteracting = false;
+        }
+
         //sprinting
-        if(playerInputSys.Player.Sprint.IsPressed())
+        if (playerInputSys.Player.Sprint.IsPressed())
         {
             isSprinting = true;
             isWalking = false;
@@ -113,15 +124,7 @@ public class FirstPersonController : MonoBehaviour
         }
 
 
-        //check if interacting
-        if(playerInputSys.Player.Interact.IsPressed())
-        {
-            IsInteracting = true;
-        }
-        else
-        {
-            IsInteracting = false;
-        }
+        
     }
 
     //Ground Collision
@@ -166,4 +169,11 @@ public class FirstPersonController : MonoBehaviour
         childAnimator.SetBool("isCrouching", isCrouching);
         parentAnimator.SetBool("isCrouching", isCrouching );
     }*/
+
+    public void OnDrop()
+    {
+        GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().DropCard();
+        GetComponent<Inventory>().playerInv = null;
+        GetComponent<Inventory>().CardHeld = null;
+    }
 }

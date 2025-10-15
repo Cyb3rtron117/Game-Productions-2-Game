@@ -4,7 +4,7 @@ public class ElevatorScript : MonoBehaviour
 {
     public Animator anim;
 
-    public bool shouldMove = false;
+    public bool isUp = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,12 +22,31 @@ public class ElevatorScript : MonoBehaviour
 
     public void UpdateAnim()
     {
-        anim.SetBool("Move", true);
+        if(isUp)
+        {
+            anim.SetTrigger("Down");
+            
+        }
+        else
+        {
+            anim.SetTrigger("Up");
+        }
+
     }
 
-    public void MoveFalse()
+    public void ResetElev()
     {
-        shouldMove = false;
-        anim.SetBool("Move", false);
+        anim.SetTrigger("Up");
+        isUp = true;
+    }
+
+    public void ElevStateDown() //method to access form animator to set elevator's state to down
+    {
+        isUp = false;
+    }
+
+    public void ElevStateUp() //method to access form animator to set elevator's state to up
+    {
+        isUp = true;
     }
 }

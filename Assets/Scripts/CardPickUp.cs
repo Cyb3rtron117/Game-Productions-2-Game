@@ -1,6 +1,8 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Splines.Interpolators;
+using System.Collections;
 
 public class CardPickUp : MonoBehaviour
 {
@@ -14,6 +16,19 @@ public class CardPickUp : MonoBehaviour
     public Transform cardLocation;
     bool isMovingToPlayer = false;
 
+
+    public Rigidbody rb;
+
+    public float lerpDuration = 1f;
+
+    public float timeElapsed = 0f;
+
+    public bool isHeld = false;
+
+    public GameObject player;
+
+    bool otherCard = false;
+
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -25,10 +40,17 @@ public class CardPickUp : MonoBehaviour
             }
         }
 
-        if(other.CompareTag("Card") && isMovingToPlayer)
+        if (other.CompareTag("Card"))
         {
-            Debug.Log("drop other card");
+            otherCard = true;
+            if (isMovingToPlayer && isHeld)
+            {
+                other.gameObject.GetComponent<CardPickUp>().DropCard();
+
+                Debug.Log("drop other card");
+            }
         }
+
     }
 
     void OnTriggerExit(Collider other)
@@ -41,38 +63,66 @@ public class CardPickUp : MonoBehaviour
                 interactText.SetActive(false);
             }
         }
+        if (other.CompareTag("Card"))
+        {
+            otherCard = false;
+            if (!isHeld)
+            {
+                timeElapsed = 0f;
+            }
+        }
     }
 
-    void Update()
+
+
+    void Start()
+    {
+        if (rb == null)
+        {
+            rb = GetComponent<Rigidbody>();
+        }
+    }
+    void FixedUpdate()
     {
         if (playerInRange && FirstPersonController.IsInteracting)
         {
+            isHeld = true;
             isMovingToPlayer = true;
+            rb.isKinematic = true;
+            
 
-            this.gameObject.transform.SetParent(cardLocation, true);
-
-
-
-
-
-            /*Inventory inv = FindFirstObjectByType<Inventory>();
-            if (inv != null)
+            if(player != null)
             {
-                //inv.AddCard(cardIndex, cardName);
-                inv.AddCardToInv(cardName);
+                player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
             }
 
-            if (interactText != null)
-            {
-                interactText.SetActive(false);
-                gameObject.SetActive(false);
-            }*/
+            gameObject.transform.SetParent(cardLocation, true);
         }
         if (isMovingToPlayer)
         {
-            transform.position = Vector3.Lerp(transform.position, playerHand.position, Time.time);
-            transform.rotation = Quaternion.Lerp(transform.rotation, playerHand.rotation, Time.time);
-            
+            if (timeElapsed < lerpDuration)
+            {
+                transform.position = Vector3.Lerp(transform.position, playerHand.position, timeElapsed / lerpDuration);
+                transform.rotation = Quaternion.Lerp(transform.rotation, playerHand.rotation, timeElapsed / lerpDuration);
+                timeElapsed += Time.fixedDeltaTime;
+            }
+            else
+            {
+                isMovingToPlayer = false; // Stop lerping
+            }  
+
+
         }
+    }
+
+    public void DropCard()
+    {
+
+        rb.AddRelativeForce(Vector3.forward * 1f, ForceMode.Impulse);
+
+        rb.isKinematic = false;
+        gameObject.transform.SetParent(null, true);
+        
+        isHeld = false;
     }
 }
