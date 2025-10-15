@@ -44,11 +44,11 @@ public class DoorController : MonoBehaviour
 
     public void PlayUnlockSound()
     {
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.doorUnlockClip);
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.doorUnlockClip, 0.7f);
     }
 
     public void PlayLockSound()
     {
-        AudioManager.Instance.PlaySFX(AudioManager.Instance.doorUnlockClip);
+        AudioManager.Instance.PlaySFX(AudioManager.Instance.doorUnlockClip, 0.7f);
     }
 }
