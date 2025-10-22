@@ -6,3 +6,6 @@ MASH Virtual. (May 8, 2023).  Sci Fi Chip. Unity Asset Store. https://assetstore
 
 Sci-fic  card reader:
 MASH Virtual. (May 8, 2023). Sci fi Access Machine. Unity Asset Store. https://assetstore.unity.com/packages/3d/environments/sci-fi/sci-fi-access-machine-162924
+
+Sound Effects:
+Pixabay. (n.d.). Free sound effects [Website]. https://pixabay.com/sound-effects/
