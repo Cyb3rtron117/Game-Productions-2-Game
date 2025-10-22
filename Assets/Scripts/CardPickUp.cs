@@ -29,6 +29,10 @@ public class CardPickUp : MonoBehaviour
 
     bool otherCard = false;
 
+    [Header("Sounds")]
+    public AudioSource PickupSound;
+    public AudioSource DropSound;
+
     void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
@@ -108,7 +112,7 @@ public class CardPickUp : MonoBehaviour
 
             Player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
 
-            AudioManager.Instance?.PlaySFX(AudioManager.Instance.cardPickUpClip, 0.05f);
+            PickupSound.Play();
         }
 
         if (Input.GetKeyDown(KeyCode.Q))
@@ -129,9 +133,9 @@ public class CardPickUp : MonoBehaviour
 
         rb.isKinematic = false;
         gameObject.transform.SetParent(null, true);
-        
+
         isHeld = false;
 
-        AudioManager.Instance?.PlaySFX(AudioManager.Instance.cardDropClip, 0.02f);
+        DropSound.Play();
     }
 }

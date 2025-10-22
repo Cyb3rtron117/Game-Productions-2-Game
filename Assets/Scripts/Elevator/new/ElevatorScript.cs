@@ -11,6 +11,10 @@ public class ElevatorScript : MonoBehaviour
 
     public GameObject hand;
 
+    [Header("Sound")]
+    public AudioSource DoorSound;
+    public AudioSource ElevatorSound;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -63,5 +67,19 @@ public class ElevatorScript : MonoBehaviour
         isUp = true;
         anim.ResetTrigger("Down");
         anim.ResetTrigger("Up");
+    }
+
+    public void PlayDoorSound()
+    {
+        DoorSound.Play();
+    }
+
+    public void ElevSoundStart()
+    {
+        ElevatorSound.Play();
+    }
+    public void ElevSoundStop()
+    {
+        ElevatorSound.Stop();
     }
 }
