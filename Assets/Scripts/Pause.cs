@@ -66,6 +66,7 @@ public class Pause : MonoBehaviour
         Player.GetComponent<PlayerInput>().enabled = true;
         Player.GetComponent<FirstPersonController>().enabled = true;
         LockCursor(true);
+        IsPaused = false;
 
     }
 

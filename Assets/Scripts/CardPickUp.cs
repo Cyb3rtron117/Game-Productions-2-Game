@@ -117,25 +117,50 @@ public class CardPickUp : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            Player.GetComponent<Inventory>().playerInv = null;
-            Player.GetComponent<Inventory>().CardHeld = null;
+            if (transform.parent != null)
+            {
+                Player.GetComponent<Inventory>().playerInv = null;
+                Player.GetComponent<Inventory>().CardHeld = null;
 
-            timeElapsed = 0f;
-            DropCard();
+                timeElapsed = 0f;
+                DropCard();
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            if (transform.parent != null)
+            {
+                Player.GetComponent<Inventory>().playerInv = null;
+                Player.GetComponent<Inventory>().CardHeld = null;
+
+                timeElapsed = 0f;
+                ThrowCard();
+            }
         }
 
     }
 
     public void DropCard()
     {
+        rb.isKinematic = false;
+        gameObject.transform.SetParent(null, true);
+        isHeld = false;
 
         rb.AddRelativeForce(Vector3.forward * 1f, ForceMode.Impulse);
 
+        DropSound.Play();
+    }
+    public void ThrowCard()
+    {
         rb.isKinematic = false;
         gameObject.transform.SetParent(null, true);
-
         isHeld = false;
 
-        DropSound.Play();
+        Vector3 launchDir = new Vector3 (0f, 0.5f , 1f);
+
+        rb.AddRelativeForce(launchDir * 25f, ForceMode.Impulse);
+
+    
+        DropSound.Play();//throwsound
     }
 }
