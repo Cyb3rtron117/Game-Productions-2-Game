@@ -11328,11 +11328,11 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: cc469517a345e65428f3ee56a2e287b9, type: 3}
-  m_Resource: {fileID: 8300000, guid: cc469517a345e65428f3ee56a2e287b9, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.01
-  m_Pitch: 1
+  m_audioClip: {fileID: 8300000, guid: ce953abbf75a4e34c9521995a6d5c37a, type: 3}
+  m_Resource: {fileID: 8300000, guid: ce953abbf75a4e34c9521995a6d5c37a, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.384
+  m_Pitch: 0.16
   Loop: 0
   Mute: 0
   Spatialize: 0

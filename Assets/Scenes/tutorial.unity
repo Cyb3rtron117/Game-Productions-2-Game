@@ -2202,7 +2202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cardIndex: 0
-  cardName: Black
+  cardName: Blue
   interactText: {fileID: 728537416}
   playerHand: {fileID: 1900657820}
   cardLocation: {fileID: 688225141}
@@ -7169,11 +7169,11 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: cc469517a345e65428f3ee56a2e287b9, type: 3}
-  m_Resource: {fileID: 8300000, guid: cc469517a345e65428f3ee56a2e287b9, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.01
-  m_Pitch: 1
+  m_audioClip: {fileID: 8300000, guid: ce953abbf75a4e34c9521995a6d5c37a, type: 3}
+  m_Resource: {fileID: 8300000, guid: ce953abbf75a4e34c9521995a6d5c37a, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.384
+  m_Pitch: 0.16
   Loop: 0
   Mute: 0
   Spatialize: 0
@@ -11191,7 +11191,7 @@ GameObject:
   - component: {fileID: 1195205996}
   - component: {fileID: 1195205995}
   m_Layer: 0
-  m_Name: Gate Access Machine Black
+  m_Name: Gate Access Machine Blue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11235,7 +11235,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8966d9edea6dbac468bf462a20071b7c, type: 2}
+  - {fileID: 2100000, guid: 3e4770e91b74ef34dbec490203e297bb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

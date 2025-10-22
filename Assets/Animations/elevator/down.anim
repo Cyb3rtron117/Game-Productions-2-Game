@@ -646,15 +646,8 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 1.0166667
+  - time: 0.9166667
     functionName: ElevSoundStart
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
-  - time: 4.983333
-    functionName: ElevSoundStop
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
@@ -662,6 +655,13 @@ AnimationClip:
     messageOptions: 0
   - time: 5
     functionName: PlayDoorSound
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 5.0833335
+    functionName: ElevSoundStop
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
