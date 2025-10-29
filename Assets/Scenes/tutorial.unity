@@ -4701,6 +4701,7 @@ MonoBehaviour:
   lowJumpMultiplier: 2
   rb: {fileID: 490486698}
   isGrounded: 1
+  parentAnimator: {fileID: 490486704}
   isWalking: 0
   isSprinting: 0
   isJumping: 0
@@ -4716,7 +4717,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 490486697}
-  m_Enabled: 0
+  m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 59a0c0fc548949944b4ccbba373de627, type: 2}
   m_CullingMode: 0

@@ -17,7 +17,7 @@ public class FirstPersonController : MonoBehaviour
     public Rigidbody rb;
     public bool isGrounded = true;
     //public Animator childAnimator;
-    //public Animator parentAnimator;
+    public Animator parentAnimator;
 
     public bool isWalking = false;
     public bool isSprinting = false;
@@ -49,7 +49,7 @@ public class FirstPersonController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //parentAnimator = GetComponent<Animator>();
+        parentAnimator = GetComponent<Animator>();
         //childAnimator = GetComponentInChildren<Animator>();
     }
 
@@ -120,10 +120,10 @@ public class FirstPersonController : MonoBehaviour
         Vector2 moveInput = playerInputSys.Player.Move.ReadValue<Vector2>();
         if (moveInput == Vector2.zero)
         {
-            rb.linearVelocity = new Vector3 (0, rb.linearVelocity.y, 0);
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
         }
 
-        Vector3 moveInput3D = new Vector3(moveInput.x, 0f, moveInput.y);
+            Vector3 moveInput3D = new Vector3(moveInput.x, 0f, moveInput.y);
 
         float panAngle = _cineCam.PanAxis.Value;
         Quaternion panRotation = Quaternion.Euler(0f, panAngle, 0f);
@@ -139,12 +139,12 @@ public class FirstPersonController : MonoBehaviour
         if(moveDir != Vector3.zero)
         {
             isWalking = true;
-            //UpdateAnimations();
+            UpdateAnimations();
         }
         else
         {
             isWalking = false;
-            //UpdateAnimations();
+            UpdateAnimations();
         }
 
         //better falling logic
@@ -195,13 +195,13 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
-    /*void UpdateAnimations()
+    void UpdateAnimations()
     {
-        childAnimator.SetBool("isWalking", isWalking);
+        /*childAnimator.SetBool("isWalking", isWalking);
         childAnimator.SetBool("isJumping", isJumping);
         childAnimator.SetBool("isGrounded", isGrounded);
-        childAnimator.SetBool("isCrouching", isCrouching);
-        parentAnimator.SetBool("isCrouching", isCrouching );
-    }*/
+        childAnimator.SetBool("isCrouching", isCrouching);*/
+        parentAnimator.SetBool("isWalking", isWalking);
+    }
 
 }
