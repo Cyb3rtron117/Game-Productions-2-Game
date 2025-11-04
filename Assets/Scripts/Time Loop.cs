@@ -16,10 +16,13 @@ public class TimeLoop : MonoBehaviour
     //public GameObject[] CardReaders = new GameObject[8];
 
     [Header("Text")]
+
     public TMP_Text timerText; //the text box to be used
     public GameObject InteractText;
     public GameObject LoreText;
+
     [Header("Cards")]
+
     public GameObject card1;
     public GameObject card2;
     public GameObject card3;
@@ -28,7 +31,7 @@ public class TimeLoop : MonoBehaviour
 
     void Start()
     {
-        //this.enabled = false;
+       // this.enabled = false;
         _loopCount = LoopCount;
         timer = LoopTime;
     }

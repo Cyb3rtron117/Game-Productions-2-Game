@@ -14,8 +14,6 @@ public class AudioManager : MonoBehaviour
 
     public AudioClip doorUnlockClip;
     public AudioClip doorLockClip;
-    public AudioClip doorOpenClip;
-    public AudioClip doorCloseClip;
     private AudioSource sfxSource;
 
     void Awake()

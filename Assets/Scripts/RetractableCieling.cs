@@ -5,7 +5,7 @@ public class RetractableCeiling : MonoBehaviour
     
     public Transform startPoint;       // Left point (fully retracted)
     public Transform endPoint;         // Right point (fully extended)
-    public float speed = 4f;           
+    public float speed = 6f;           
     public bool startOnLeft = false;    
 
     private bool movingLeft;
