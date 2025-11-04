@@ -27,6 +27,9 @@ public class ResetCards : MonoBehaviour
 
     public void ResetCard()
     {
+        rb.isKinematic = false;
+        gameObject.transform.SetParent(null, true);
+
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.transform.position = tpPos.position;

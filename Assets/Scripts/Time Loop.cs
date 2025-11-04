@@ -71,25 +71,25 @@ public class TimeLoop : MonoBehaviour
 
         if(card1.transform.parent == null)
         {
-            card1.GetComponent<CardPickUp>().DropCard();
+            //card1.GetComponent<CardPickUp>().DropCard();
             card1.GetComponent<ResetCards>().ResetCard();
         }
 
         if (card2.transform.parent == null)
         {
-            card2.GetComponent<CardPickUp>().DropCard();
+            //card2.GetComponent<CardPickUp>().DropCard();
             card2.GetComponent<ResetCards>().ResetCard();
         }
 
         if (card3.transform.parent == null)
         {
-            card3.GetComponent<CardPickUp>().DropCard();
+            //card3.GetComponent<CardPickUp>().DropCard();
             card3.GetComponent<ResetCards>().ResetCard();
         }
 
         if (card4.transform.parent == null)
         {
-            card4.GetComponent<CardPickUp>().DropCard();
+            //card4.GetComponent<CardPickUp>().DropCard();
             card4.GetComponent<ResetCards>().ResetCard();
         }
         
