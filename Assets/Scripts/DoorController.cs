@@ -40,7 +40,8 @@ public class DoorController : MonoBehaviour
     {
         if (doorAnimator != null)
         {
-            doorAnimator.SetBool("Unlocked", unlocked);
+                doorAnimator.SetBool("Unlocked", unlocked);
+            
         }
 
 

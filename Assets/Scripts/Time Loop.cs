@@ -5,28 +5,31 @@ using System.Collections.Generic;
 
 public class TimeLoop : MonoBehaviour
 {
+    [Header("Loop")]
     public float LoopTime = 60f;
     public float timer;
+    public static int LoopCount = 1;
+    [SerializeField] private int _loopCount = 1;
+    [Header("Player")]
     public Transform playerSpawn;
     public GameObject Player;
-    public GameObject[] CardReaders = new GameObject[7];
+    //public GameObject[] CardReaders = new GameObject[8];
 
+    [Header("Text")]
     public TMP_Text timerText; //the text box to be used
-
     public GameObject InteractText;
-
     public GameObject LoreText;
-
-
+    [Header("Cards")]
     public GameObject card1;
     public GameObject card2;
     public GameObject card3;
     public GameObject card4;
+    public GameObject card5;
 
     void Start()
     {
         //this.enabled = false;
-
+        _loopCount = LoopCount;
         timer = LoopTime;
     }
 
@@ -92,8 +95,15 @@ public class TimeLoop : MonoBehaviour
             //card4.GetComponent<CardPickUp>().DropCard();
             card4.GetComponent<ResetCards>().ResetCard();
         }
-        
 
+        if (card5.transform.parent == null)
+        {
+            //card4.GetComponent<CardPickUp>().DropCard();
+            card4.GetComponent<ResetCards>().ResetCard();
+        }
+
+        LoopCount++;
+        _loopCount = LoopCount;
     }
 
 }
