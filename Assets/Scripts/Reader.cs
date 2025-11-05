@@ -1,4 +1,5 @@
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
@@ -17,6 +18,7 @@ public class Reader : MonoBehaviour
     [Header("UI / Feedback")]
     public GameObject InteractText;
     public Animator CanvasAnim;           // for WrongText 
+    public TextMeshProUGUI wrongText;
     //public Animator Door_Animator;
 
     [Header("State")]
@@ -84,6 +86,7 @@ public class Reader : MonoBehaviour
                 InteractText.SetActive(true);
             }
         }
+
     }
 
     private void OnTriggerExit(Collider other)
@@ -135,13 +138,14 @@ public class Reader : MonoBehaviour
 
                 if (CanvasAnim != null)
                 {
+                    wrongText.SetText(RequiredCard + " Card Needed");
                     CanvasAnim.SetTrigger("WrongText");
                 }
             }
         }
     }
 
-    void OnCardAccepted()
+    public void OnCardAccepted()
     {
         
         if (InteractText != null)
