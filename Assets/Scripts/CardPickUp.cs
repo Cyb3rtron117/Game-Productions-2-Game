@@ -27,11 +27,13 @@ public class CardPickUp : MonoBehaviour
 
     public GameObject Player;
 
-    bool otherCard = false;
+    private bool otherCard = false;
 
     [Header("Sounds")]
     public AudioSource PickupSound;
     public AudioSource DropSound;
+
+    public float cardUppies = 0.5f;
 
     void OnTriggerEnter(Collider other)
     {
@@ -88,7 +90,7 @@ public class CardPickUp : MonoBehaviour
     }
     void Update()
     {
-        if (isMovingToPlayer)
+        if (isMovingToPlayer && isHeld)
         {
             if (timeElapsed < lerpDuration)
             {
@@ -99,6 +101,8 @@ public class CardPickUp : MonoBehaviour
             else
             {
                 isMovingToPlayer = false; // Stop lerping
+                //gameObject.transform.SetParent(cardLocation, true);
+                //Player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
             }
         }
 
@@ -156,7 +160,7 @@ public class CardPickUp : MonoBehaviour
         gameObject.transform.SetParent(null, true);
         isHeld = false;
 
-        Vector3 launchDir = new Vector3 (0f, 0.5f , 1f);
+        Vector3 launchDir = new Vector3 (0f, cardUppies , 1f);
 
         rb.AddRelativeForce(launchDir * 25f, ForceMode.Impulse);
 

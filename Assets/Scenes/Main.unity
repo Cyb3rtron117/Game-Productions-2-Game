@@ -1640,7 +1640,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 400.00003, y: -274.90103}
+  m_AnchoredPosition: {x: 400.00003, y: -238.26428}
   m_SizeDelta: {x: 161.18, y: 202.6689}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1834521258
@@ -1664,7 +1664,7 @@ MonoBehaviour:
   m_StartCorner: 0
   m_StartAxis: 1
   m_CellSize: {x: 161.18, y: 47.14}
-  m_Spacing: {x: 0, y: 14.6}
+  m_Spacing: {x: 0, y: 2.2}
   m_Constraint: 0
   m_ConstraintCount: 2
 --- !u!1 &1868644455
