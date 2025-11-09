@@ -7268,7 +7268,7 @@ GameObject:
   - component: {fileID: 513991795}
   - component: {fileID: 513991794}
   m_Layer: 0
-  m_Name: Lore sheet
+  m_Name: Ref Lore sheet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
