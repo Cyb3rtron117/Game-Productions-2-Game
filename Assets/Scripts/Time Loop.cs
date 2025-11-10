@@ -33,10 +33,12 @@ public class TimeLoop : MonoBehaviour
 
     void Start()
     {
+<<<<<<< HEAD
         this.enabled = false;
-
+=======
         LoopCount = 1;
-
+       // this.enabled = false;
+>>>>>>> 51b7c75c8f78e0d792c21b3f66b37468588461e7
         _loopCount = LoopCount;
         timer = LoopTime;
     }
