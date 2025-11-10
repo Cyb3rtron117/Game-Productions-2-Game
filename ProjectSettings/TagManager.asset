@@ -8,6 +8,7 @@ TagManager:
   - Card
   - Elevator
   - FallReset
+  - Reader
   layers:
   - Default
   - TransparentFX
@@ -17,7 +18,7 @@ TagManager:
   - UI
   - Cards
   - Elevator
-  - 
+  - Readers
   - 
   - 
   - 

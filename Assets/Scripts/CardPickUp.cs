@@ -27,11 +27,15 @@ public class CardPickUp : MonoBehaviour
 
     public GameObject Player;
 
-    bool otherCard = false;
+    private bool otherCard = false;
 
     [Header("Sounds")]
     public AudioSource PickupSound;
     public AudioSource DropSound;
+
+    [Header("For card launch")]
+    public float cardUppies = 0.5f;
+    public Camera playerCam;
 
     void OnTriggerEnter(Collider other)
     {
@@ -53,6 +57,16 @@ public class CardPickUp : MonoBehaviour
 
                 //Debug.Log("drop other card");
             }
+        }
+
+
+        if (other.CompareTag("Reader"))
+        {
+            if ((other.gameObject.GetComponent<Reader>().RequiredCard == cardName) && (isHeld == false))
+            {
+                other.gameObject.GetComponent<Reader>().OnCardAccepted();
+            }
+
         }
 
     }
@@ -81,6 +95,10 @@ public class CardPickUp : MonoBehaviour
 
     void Start()
     {
+        if(playerCam == null)
+        {
+            Debug.LogWarning("Player cam not assigned");
+        }
         if (rb == null)
         {
             rb = GetComponent<Rigidbody>();
@@ -88,7 +106,9 @@ public class CardPickUp : MonoBehaviour
     }
     void Update()
     {
-        if (isMovingToPlayer)
+        
+
+        if (isMovingToPlayer && isHeld)
         {
             if (timeElapsed < lerpDuration)
             {
@@ -99,6 +119,8 @@ public class CardPickUp : MonoBehaviour
             else
             {
                 isMovingToPlayer = false; // Stop lerping
+                //gameObject.transform.SetParent(cardLocation, true);
+                //Player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
             }
         }
 
@@ -156,11 +178,11 @@ public class CardPickUp : MonoBehaviour
         gameObject.transform.SetParent(null, true);
         isHeld = false;
 
-        Vector3 launchDir = new Vector3 (0f, 0.5f , 1f);
+        //Vector3 launchDir = new Vector3 (0f, playerCam.transform.forward.y + cardUppies , 1);
+        Vector3 launchDir = new Vector3 (playerCam.transform.forward.x, playerCam.transform.forward.y + cardUppies , playerCam.transform.forward.z);
+        //rb.AddRelativeForce(launchDir * 25f, ForceMode.Impulse);
+        rb.AddForce(launchDir * 25f, ForceMode.Impulse);
 
-        rb.AddRelativeForce(launchDir * 25f, ForceMode.Impulse);
-
-    
         DropSound.Play();//throwsound
     }
 }
