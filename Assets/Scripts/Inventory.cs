@@ -7,20 +7,20 @@ public class Inventory : MonoBehaviour
 
     public GameObject CardHeld;
 
-    //public List<GameObject> UICard = new List<GameObject> (5);
+    public List<GameObject> UICard = new List<GameObject> (5);
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        /*foreach (var item in UICard)
+        foreach (var item in UICard)
         {
             if(item.activeSelf)
             {
                 //print(item.name);
                 item.SetActive(false);
             }
-        }*/
+        }
     }
 
     // Update is called once per frame

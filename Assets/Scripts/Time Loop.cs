@@ -33,12 +33,7 @@ public class TimeLoop : MonoBehaviour
 
     void Start()
     {
-<<<<<<< HEAD
         this.enabled = false;
-=======
-        LoopCount = 1;
-       // this.enabled = false;
->>>>>>> 51b7c75c8f78e0d792c21b3f66b37468588461e7
         _loopCount = LoopCount;
         timer = LoopTime;
     }
@@ -109,7 +104,7 @@ public class TimeLoop : MonoBehaviour
         if (card5.transform.parent == null)
         {
             //card4.GetComponent<CardPickUp>().DropCard();
-            card5.GetComponent<ResetCards>().ResetCard();
+            card4.GetComponent<ResetCards>().ResetCard();
         }
 
         LoopCount++;
