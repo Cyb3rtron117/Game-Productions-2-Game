@@ -6,13 +6,11 @@ using System.Collections.Generic;
 public class TimeLoop : MonoBehaviour
 {
     [Header("Loop")]
-
     public float LoopTime = 60f;
     public float timer;
     public static int LoopCount = 1;
     [SerializeField] private int _loopCount = 1;
     [Header("Player")]
-
     public Transform playerSpawn;
     public GameObject Player;
     //public GameObject[] CardReaders = new GameObject[8];
@@ -33,7 +31,7 @@ public class TimeLoop : MonoBehaviour
 
     void Start()
     {
-        this.enabled = false;
+       // this.enabled = false;
         _loopCount = LoopCount;
         timer = LoopTime;
     }
