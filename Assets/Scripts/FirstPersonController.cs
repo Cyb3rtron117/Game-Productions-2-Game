@@ -17,7 +17,7 @@ public class FirstPersonController : MonoBehaviour
     public Rigidbody rb;
     public bool isGrounded = true;
     //public Animator childAnimator;
-    //public Animator parentAnimator;
+    public Animator parentAnimator;
 
     public bool isWalking = false;
     public bool isSprinting = false;
@@ -29,6 +29,7 @@ public class FirstPersonController : MonoBehaviour
     public CinemachinePanTilt _cineCam;
 
     public static bool IsInteracting = false; //bool for cards to check if player is pressing interact
+    [SerializeField] private bool _isInteracting = false;
 
     void Awake()
     {
@@ -48,17 +49,60 @@ public class FirstPersonController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //parentAnimator = GetComponent<Animator>();
+        parentAnimator = GetComponent<Animator>();
         //childAnimator = GetComponentInChildren<Animator>();
-        LockCursor(false);
     }
-    
+
+    private void Update()
+    {
+        //check if interacting
+        /*if (playerInputSys.Player.Interact.WasPressedThisFrame())
+        {
+            IsInteracting = true;
+        }
+        else
+        {
+            IsInteracting = false;
+        }
+
+        if(playerInputSys.Player.Drop.WasPressedThisFrame() )
+        {
+            gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().DropCard();
+            gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().timeElapsed = 0f;
+            gameObject.GetComponent<Inventory>().playerInv = null;
+            gameObject.GetComponent<Inventory>().CardHeld = null;
+        }*/
+
+        
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            print("hmm");
+            IsInteracting = true;
+        }
+        else
+        {
+            IsInteracting = false;
+        }
+        _isInteracting = IsInteracting;
+
+        //if (Input.GetKeyDown(KeyCode.Q))
+        //{
+        //    gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().DropCard();
+        //    gameObject.GetComponent<Inventory>().CardHeld.GetComponent<CardPickUp>().timeElapsed = 0f;
+
+
+        //    gameObject.GetComponent<Inventory>().playerInv = null;
+        //    gameObject.GetComponent<Inventory>().CardHeld = null;
+        //}
+    }
 
     // Update is called once per frame
     void FixedUpdate()
     {
+        
+
         //sprinting
-        if(playerInputSys.Player.Sprint.IsPressed())
+        if (playerInputSys.Player.Sprint.IsPressed())
         {
             isSprinting = true;
             isWalking = false;
@@ -76,10 +120,10 @@ public class FirstPersonController : MonoBehaviour
         Vector2 moveInput = playerInputSys.Player.Move.ReadValue<Vector2>();
         if (moveInput == Vector2.zero)
         {
-            rb.linearVelocity = new Vector3 (0, rb.linearVelocity.y, 0);
+            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
         }
 
-        Vector3 moveInput3D = new Vector3(moveInput.x, 0f, moveInput.y);
+            Vector3 moveInput3D = new Vector3(moveInput.x, 0f, moveInput.y);
 
         float panAngle = _cineCam.PanAxis.Value;
         Quaternion panRotation = Quaternion.Euler(0f, panAngle, 0f);
@@ -95,12 +139,12 @@ public class FirstPersonController : MonoBehaviour
         if(moveDir != Vector3.zero)
         {
             isWalking = true;
-            //UpdateAnimations();
+            UpdateAnimations();
         }
         else
         {
             isWalking = false;
-            //UpdateAnimations();
+            UpdateAnimations();
         }
 
         //better falling logic
@@ -114,15 +158,7 @@ public class FirstPersonController : MonoBehaviour
         }
 
 
-        //check if interacting
-        if(playerInputSys.Player.Interact.IsPressed())
-        {
-            IsInteracting = true;
-        }
-        else
-        {
-            IsInteracting = false;
-        }
+        
     }
 
     //Ground Collision
@@ -159,24 +195,13 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
-    /*void UpdateAnimations()
+    void UpdateAnimations()
     {
-        childAnimator.SetBool("isWalking", isWalking);
+        /*childAnimator.SetBool("isWalking", isWalking);
         childAnimator.SetBool("isJumping", isJumping);
         childAnimator.SetBool("isGrounded", isGrounded);
-        childAnimator.SetBool("isCrouching", isCrouching);
-        parentAnimator.SetBool("isCrouching", isCrouching );
-    }*/
-
-    public void LockCursor(bool isLocked)
-    {
-        if(isLocked)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-        }
-        else
-        {
-            Cursor.lockState = CursorLockMode.Confined;
-        }
+        childAnimator.SetBool("isCrouching", isCrouching);*/
+        parentAnimator.SetBool("isWalking", isWalking);
     }
+
 }

@@ -1,9 +1,13 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Inventory : MonoBehaviour
 {
-    public string[] playerInv = new string[7];
-    public GameObject[] UICard = new GameObject[7];
+    public string playerInv;
+
+    public GameObject CardHeld;
+
+    public List<GameObject> UICard = new List<GameObject> (5);
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,9 +29,17 @@ public class Inventory : MonoBehaviour
         
     }
 
-    public void AddCard(int cardNum, string cardName)
+    /*public void AddCard(int cardNum, string cardName)
     {
         playerInv[cardNum] = cardName;
         UICard[cardNum].SetActive(true);
+    }*/
+
+    public void AddCardToInv(string cardName, GameObject card)
+    {
+        playerInv = cardName;
+        CardHeld = card;
+
+        print(playerInv + " , " + CardHeld);
     }
 }

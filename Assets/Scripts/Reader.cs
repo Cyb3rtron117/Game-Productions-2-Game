@@ -1,79 +1,208 @@
 using System.Linq;
 using UnityEngine;
 
+[RequireComponent(typeof(Collider))]
 public class Reader : MonoBehaviour
 {
-    public string RequiredCard;
-    public Animator Door_Animator;
+    
+    public string RequiredCard;            
+    public ReaderAction action = ReaderAction.UnlockDoor;
+
+   
+    public GameObject doorController;
+    public GameObject elevatorController;
+    //public GameObject bridgeSpawner;
+    public GameObject bridge;
+
+    [Header("UI / Feedback")]
+    public GameObject InteractText;
+    public Animator CanvasAnim;           // for WrongText 
+    //public Animator Door_Animator;
+
+    [Header("State")]
     public bool IsLocked = true;
 
-    public GameObject InteractText;
-    public Animator CanvasAnim;
+    [SerializeField] private bool _interacting = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (RequiredCard == null)
+
+        if (!IsLocked)
         {
-            print("No Card Assigned");
+            IsLocked = true;
         }
-        if(Door_Animator != null)
+
+
+        if (InteractText != null)
         {
-            LockDoor();
+            InteractText.SetActive(false);
         }
-        else
+
+        if(doorController == null)
         {
-            print("Door Not Assigned");
+            Debug.LogWarning("Reader UnlockDoor: DoorController not assigned.");
+        }
+        if (elevatorController == null)
+        {
+            Debug.LogWarning("Reader UnlockDoor: elevatorController not assigned.");
+        }
+        /*if (bridgeSpawner == null)
+        {
+            Debug.LogWarning("Reader UnlockDoor: bridgeSpawner not assigned.");
+        }*/
+        if (bridge == null)
+        {
+            Debug.LogWarning("Reader UnlockDoor: bridge not assigned.");
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
-    }
-    private void OnTriggerStay(Collider other)
-    {
-        if ((other.tag == "Player") && FirstPersonController.IsInteracting && IsLocked)
+        if (Input.GetKeyDown(KeyCode.E))
         {
-            if(other.gameObject.GetComponent<Inventory>().playerInv.Contains(RequiredCard))
-            {
-                print("has card");
-                IsLocked = false;
-                UpdateDoor();
-                InteractText.SetActive(false);
-            }
-            else
-            {
-                print("doesnt have card");
-                CanvasAnim.SetTrigger("WrongText");
-            }
+            _interacting = true;
         }
-    }
-    public void LockDoor()
-    {
-        IsLocked = true;
-        UpdateDoor();
-    }
 
-    void UpdateDoor()
-    {
-        Door_Animator.SetBool("Locked", IsLocked);
+        else if (Input.GetKeyUp(KeyCode.E))
+        {
+            _interacting = false;
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player" && IsLocked)
+        
+        if (other.CompareTag("Player"))
         {
-            InteractText.SetActive(true);
+            if (!IsLocked)
+            {
+                return;
+            }
+
+            if (InteractText != null)
+            {
+                InteractText.SetActive(true);
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.tag == "Player" && IsLocked)
+        
+        if (other.CompareTag("Player"))
+        {
+            if (!IsLocked)
+            {
+                return;
+            }
+            if (InteractText != null)
+            {
+                InteractText.SetActive(false);
+            }
+        }
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+
+        
+
+        if (other.gameObject.CompareTag("Player") && _interacting)
+        {
+            if(!IsLocked)
+            {
+                print("unlocked");
+            }
+           
+            var inv = other.gameObject.GetComponent<Inventory>();
+            if (inv == null)
+            {
+                Debug.LogWarning("Reader: Player has no Inventory component.");
+                return;
+            }
+
+            
+            bool hasCard = (inv.playerInv == RequiredCard) ? true : false;
+
+            
+            if (hasCard)
+            {
+                
+                OnCardAccepted();
+            }
+            else
+            {
+
+                if (CanvasAnim != null)
+                {
+                    CanvasAnim.SetTrigger("WrongText");
+                }
+            }
+        }
+    }
+
+    void OnCardAccepted()
+    {
+        
+        if (InteractText != null)
         {
             InteractText.SetActive(false);
+        }
+
+       
+        switch (action)
+        {
+            case ReaderAction.UnlockDoor:
+                //doorController.UnlockDoor();
+                IsLocked = false;
+                doorController.GetComponent<DoorController>().UnlockDoor();
+                break;
+
+
+            case ReaderAction.ControlElevator:
+                //elevatorController.ToggleElevator();
+                elevatorController.GetComponent<ElevatorScript>().UpdateAnim();
+                break;
+
+            case ReaderAction.ExtendBridge:
+                //bridgeSpawner.SpawnBridge();
+                IsLocked = false;
+                bridge.GetComponent<Bridge>().ExtendBridge();
+                break;
+        }
+    }
+
+    
+    public void LockReader()
+    {
+        IsLocked = true;
+        UpdateInteractVisualsOnLock();
+       
+        ResetAttachedAction();
+    }
+
+    void UpdateInteractVisualsOnLock()
+    {
+        if (InteractText != null)
+        {
+            InteractText.SetActive(false);
+        }
+    }
+
+    void ResetAttachedAction()
+    {
+
+        if (doorController != null)
+        {
+            doorController.GetComponent<DoorController>().LockDoor();
+        }
+        if (elevatorController != null)
+        {
+            elevatorController.GetComponent<ElevatorScript>().ResetElev();
+        }
+        if (bridge != null)
+        {
+            bridge.GetComponent<Bridge>().RetractBridge();
         }
     }
 }

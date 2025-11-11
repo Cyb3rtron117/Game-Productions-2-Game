@@ -5,9 +5,10 @@ public class Pause : MonoBehaviour
 {
     public PlayerInputSystem playerInputSys; //reference to the input system
 
-    public static bool IsPaused = false;
+    public bool IsPaused = false;
 
     public GameObject pauseMenuUI;
+    public GameObject normalUI;
     public GameObject Player;
 
     void Awake()
@@ -25,45 +26,64 @@ public class Pause : MonoBehaviour
         playerInputSys.Disable();
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
+        LockCursor(true);
+    }
 
-        if (playerInputSys.Player.Pause.WasPressedThisFrame())
+    public void OnPause()
+    {
+        IsPaused = !IsPaused;
+
+        if (IsPaused == true)
         {
-            if (IsPaused == false)
-            {
-                print("paused");
-                PauseGame();
-            }
-            else
-            {
-                print("resume");
-                ResumeGame();
-            }
+            print("paused");
+            PauseGame();
         }
-
+        else
+        {
+            print("resume");
+            ResumeGame();
+        }
     }
 
     public void PauseGame()
     {
+        normalUI.SetActive(false);
         pauseMenuUI.SetActive(true);
-        //Time.timeScale = 0f;
-        IsPaused = true;
+        Time.timeScale = 0f;
+        Player.GetComponent<PlayerInput>().enabled = false;
         Player.GetComponent<FirstPersonController>().enabled = false;
+        LockCursor(false);
+
     }
 
     public void ResumeGame()
     {
         pauseMenuUI.SetActive(false);
+        normalUI.SetActive(true);
         Time.timeScale = 1f;
-        IsPaused = false;
+        Player.GetComponent<PlayerInput>().enabled = true;
         Player.GetComponent<FirstPersonController>().enabled = true;
+        LockCursor(true);
+        IsPaused = false;
+
     }
 
-    public void HideMenu()
+    public void UnFreeze()
     {
         Time.timeScale = 1f;
-        pauseMenuUI.SetActive(false);
+    }
+
+    public void LockCursor(bool isLocked)
+    {
+        if (isLocked)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Confined;
+        }
     }
 }
