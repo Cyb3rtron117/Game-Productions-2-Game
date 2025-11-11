@@ -1261,7 +1261,7 @@ GameObject:
   - component: {fileID: 121410261}
   m_Layer: 0
   m_Name: BridgeObj
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11595,10 +11595,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1250475199}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5645023b63552c942aae497e3d856fcc, type: 3}
+  m_Script: {fileID: 11500000, guid: 6ffdf5e7f004d754db5bd77ec394b886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   canvas1: {fileID: 1940661137}
+  nextLevel: 2
 --- !u!1001 &1251206664
 PrefabInstance:
   m_ObjectHideFlags: 0
