@@ -31,7 +31,16 @@ public class TimeLoop : MonoBehaviour
 
     void Start()
     {
+<<<<<<< HEAD
 
+=======
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> parent of cde5021 (Terminal Redo)
         LoopCount = 1;
         this.enabled = false;
 
@@ -50,8 +59,12 @@ public class TimeLoop : MonoBehaviour
 
 
         this.enabled = false;
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> Stashed changes
+>>>>>>> parent of cde5021 (Terminal Redo)
         _loopCount = LoopCount;
         timer = LoopTime;
     }
