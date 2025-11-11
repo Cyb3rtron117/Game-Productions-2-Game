@@ -32,8 +32,12 @@ public class TimeLoop : MonoBehaviour
     void Start()
     {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         LoopCount = 1;
        // this.enabled = false;
+=======
+        this.enabled = false;
+>>>>>>> Stashed changes
 =======
         this.enabled = false;
 >>>>>>> Stashed changes
