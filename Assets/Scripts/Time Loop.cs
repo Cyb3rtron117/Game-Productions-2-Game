@@ -31,7 +31,36 @@ public class TimeLoop : MonoBehaviour
 
     void Start()
     {
+<<<<<<< HEAD
        // this.enabled = false;
+=======
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
+        LoopCount = 1;
+        this.enabled = false;
+=======
+        this.enabled = false;
+>>>>>>> Stashed changes
+=======
+        this.enabled = false;
+>>>>>>> Stashed changes
+=======
+        this.enabled = false;
+>>>>>>> Stashed changes
+=======
+        this.enabled = false;
+>>>>>>> Stashed changes
+=======
+        this.enabled = false;
+>>>>>>> Stashed changes
+=======
+        this.enabled = false;
+>>>>>>> Stashed changes
+>>>>>>> parent of cde5021 (Terminal Redo)
         _loopCount = LoopCount;
         timer = LoopTime;
     }
