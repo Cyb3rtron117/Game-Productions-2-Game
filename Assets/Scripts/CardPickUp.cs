@@ -119,6 +119,7 @@ public class CardPickUp : MonoBehaviour
             else
             {
                 isMovingToPlayer = false; // Stop lerping
+                rb.isKinematic = true;
                 //gameObject.transform.SetParent(cardLocation, true);
                 //Player.GetComponent<Inventory>().AddCardToInv(cardName, gameObject);
             }
