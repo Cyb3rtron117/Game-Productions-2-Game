@@ -114,7 +114,7 @@ public class CardPickUp : MonoBehaviour
             {
                 transform.position = Vector3.Lerp(transform.position, playerHand.position, timeElapsed / lerpDuration);
                 transform.rotation = Quaternion.Lerp(transform.rotation, playerHand.rotation, timeElapsed / lerpDuration);
-                timeElapsed += Time.fixedDeltaTime;
+                timeElapsed += Time.deltaTime;
             }
             else
             {
