@@ -137,7 +137,7 @@ public class CardPickUp : MonoBehaviour
             PickupSound.Play();
         }
 
-        if (Input.GetKeyDown(KeyCode.Q))
+        if (Input.GetMouseButtonDown(1)) //if (Input.GetKeyDown(KeyCode.Q))
         {
             if (transform.parent != null)
             {
@@ -148,7 +148,7 @@ public class CardPickUp : MonoBehaviour
                 DropCard();
             }
         }
-        if (Input.GetKeyDown(KeyCode.R))
+        if (Input.GetMouseButtonDown(0)) //if (Input.GetKeyDown(KeyCode.R))
         {
             if (transform.parent != null)
             {

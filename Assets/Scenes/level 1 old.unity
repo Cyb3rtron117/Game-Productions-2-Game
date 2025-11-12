@@ -864,13 +864,13 @@ MonoBehaviour:
   RequiredCard: Yellow
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!135 &64064788
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2250,6 +2250,17 @@ MonoBehaviour:
   cardIndex: 1
   cardName: Red
   interactText: {fileID: 0}
+  playerHand: {fileID: 0}
+  cardLocation: {fileID: 0}
+  rb: {fileID: 0}
+  lerpDuration: 1
+  timeElapsed: 0
+  isHeld: 0
+  Player: {fileID: 0}
+  PickupSound: {fileID: 0}
+  DropSound: {fileID: 0}
+  cardUppies: 0.5
+  playerCam: {fileID: 0}
 --- !u!4 &193932819 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5696361129207265198, guid: 79bdc16209e72b3478cd8f6bdb4259f2, type: 3}
@@ -3007,6 +3018,22 @@ PrefabInstance:
     - target: {fileID: 5962617336916139309, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
       propertyPath: m_Name
       value: Post_Wide (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Size.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Center.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5367,12 +5394,14 @@ MonoBehaviour:
   lowJumpMultiplier: 2
   rb: {fileID: 490486698}
   isGrounded: 1
+  parentAnimator: {fileID: 0}
   isWalking: 0
   isSprinting: 0
   isJumping: 0
   isCrouching: 0
   rotationSpeed: 1
   _cineCam: {fileID: 1343393167}
+  _isInteracting: 0
 --- !u!95 &490486704
 Animator:
   serializedVersion: 7
@@ -5407,22 +5436,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc2ebf3dbf87f4d4a887f5b9511e1f02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerInv:
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  UICard:
-  - {fileID: 110652337}
-  - {fileID: 644315682}
-  - {fileID: 832699167}
-  - {fileID: 1869470217}
-  - {fileID: 2135683717}
-  - {fileID: 774319839}
-  - {fileID: 1702976680}
+  playerInv: 
+  CardHeld: {fileID: 0}
 --- !u!136 &490486707
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5459,7 +5474,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   checkpoint: {fileID: 0}
-  fallTimeout: 1
+  Player: {fileID: 0}
+  playerRb: {fileID: 0}
 --- !u!1001 &497355769
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6382,22 +6398,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc2ebf3dbf87f4d4a887f5b9511e1f02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerInv:
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  UICard:
-  - {fileID: 110652337}
-  - {fileID: 644315682}
-  - {fileID: 832699167}
-  - {fileID: 1869470217}
-  - {fileID: 2135683717}
-  - {fileID: 774319839}
-  - {fileID: 1702976680}
+  playerInv: 
+  CardHeld: {fileID: 0}
 --- !u!114 &566494294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6418,12 +6420,14 @@ MonoBehaviour:
   lowJumpMultiplier: 2
   rb: {fileID: 566494295}
   isGrounded: 1
+  parentAnimator: {fileID: 0}
   isWalking: 0
   isSprinting: 0
   isJumping: 0
   isCrouching: 0
   rotationSpeed: 1
   _cineCam: {fileID: 104797018}
+  _isInteracting: 0
 --- !u!54 &566494295
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6832,13 +6836,13 @@ MonoBehaviour:
   RequiredCard: Orange
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!135 &609128788
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -8111,6 +8115,22 @@ PrefabInstance:
     - target: {fileID: 5962617336916139309, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
       propertyPath: m_Name
       value: Post_Wide (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Size.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Center.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9608,13 +9628,13 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 0
+  _interacting: 0
 --- !u!135 &827707112
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -12239,13 +12259,13 @@ MonoBehaviour:
   RequiredCard: Blue
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!135 &1113279957
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -12510,13 +12530,13 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!135 &1144297036
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -12969,13 +12989,13 @@ MonoBehaviour:
   RequiredCard: Purple
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!135 &1186846861
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -13692,13 +13712,13 @@ MonoBehaviour:
   RequiredCard: Green
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!135 &1233947573
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -14216,7 +14236,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ffdf5e7f004d754db5bd77ec394b886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canvas: {fileID: 1940661137}
+  canvas1: {fileID: 0}
+  nextLevel: 2
 --- !u!1001 &1251693776
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14708,13 +14729,13 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 0}
   CanvasAnim: {fileID: 0}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!1001 &1283517226
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16004,13 +16025,13 @@ MonoBehaviour:
   RequiredCard: Black
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!135 &1359994260
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -16394,13 +16415,13 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 0
+  _interacting: 0
 --- !u!4 &1387221747 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7312634933335531978, guid: 7f6229f2a86a182419acd61be9367b9f, type: 3}
@@ -16522,13 +16543,13 @@ MonoBehaviour:
   RequiredCard: Red
   action: 0
   doorController: {fileID: 0}
-  stairReveal: {fileID: 0}
   elevatorController: {fileID: 0}
-  bridgeSpawner: {fileID: 0}
+  bridge: {fileID: 0}
   InteractText: {fileID: 728537416}
   CanvasAnim: {fileID: 1240522735}
-  Door_Animator: {fileID: 0}
+  wrongText: {fileID: 0}
   IsLocked: 1
+  _interacting: 0
 --- !u!135 &1397723983
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -18499,6 +18520,22 @@ PrefabInstance:
     - target: {fileID: 5962617336916139309, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
       propertyPath: m_Name
       value: Post_Wide
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Size.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Size.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6845953391206376286, guid: fa9c01771120e3b47bb6716a7b6ae781, type: 3}
+      propertyPath: m_Center.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20684,7 +20721,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ffdf5e7f004d754db5bd77ec394b886, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canvas: {fileID: 1940661137}
+  canvas1: {fileID: 0}
+  nextLevel: 2
 --- !u!65 &1851503523
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21427,18 +21465,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   LoopTime: 60
   timer: 0
+  _loopCount: 1
   playerSpawn: {fileID: 696350186}
   Player: {fileID: 490486697}
-  CardReaders:
-  - {fileID: 1384581232}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   timerText: {fileID: 1451217807}
   InteractText: {fileID: 728537416}
+  LoreText: {fileID: 0}
+  card1: {fileID: 0}
+  card2: {fileID: 0}
+  card3: {fileID: 0}
+  card4: {fileID: 0}
+  card5: {fileID: 0}
 --- !u!114 &1940661144
 MonoBehaviour:
   m_ObjectHideFlags: 0
