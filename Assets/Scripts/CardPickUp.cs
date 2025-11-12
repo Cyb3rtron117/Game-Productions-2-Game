@@ -14,7 +14,7 @@ public class CardPickUp : MonoBehaviour
 
     public Transform playerHand;
     public Transform cardLocation;
-    bool isMovingToPlayer = false;
+    [SerializeField] bool isMovingToPlayer = false;
 
 
     public Rigidbody rb;

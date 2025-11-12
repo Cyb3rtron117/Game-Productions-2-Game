@@ -2388,6 +2388,7 @@ MonoBehaviour:
   interactText: {fileID: 728537416}
   playerHand: {fileID: 1900657820}
   cardLocation: {fileID: 688225141}
+  isMovingToPlayer: 0
   rb: {fileID: 0}
   lerpDuration: 1
   timeElapsed: 0
@@ -3067,6 +3068,7 @@ GameObject:
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
+  - component: {fileID: 330585549}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3225,6 +3227,19 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &330585549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01dd82da8dc5b8049aa1296af055f105, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetFPS: 60
 --- !u!1001 &336926342
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7776,6 +7791,7 @@ MonoBehaviour:
   interactText: {fileID: 728537416}
   playerHand: {fileID: 1900657820}
   cardLocation: {fileID: 688225141}
+  isMovingToPlayer: 0
   rb: {fileID: 0}
   lerpDuration: 1
   timeElapsed: 0
@@ -10205,6 +10221,7 @@ MonoBehaviour:
   interactText: {fileID: 728537416}
   playerHand: {fileID: 1900657820}
   cardLocation: {fileID: 688225141}
+  isMovingToPlayer: 0
   rb: {fileID: 0}
   lerpDuration: 1
   timeElapsed: 0
