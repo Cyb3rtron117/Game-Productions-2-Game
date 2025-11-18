@@ -9857,7 +9857,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3602016121244933742, guid: 2b1037b4b1b3e064bbc3e531dc412d58, type: 3}
       propertyPath: fullText
-      value: Get blue card
+      value: Get blue card to escape
       objectReference: {fileID: 0}
     - target: {fileID: 3602016121244933742, guid: 2b1037b4b1b3e064bbc3e531dc412d58, type: 3}
       propertyPath: textComponent
@@ -10742,6 +10742,10 @@ PrefabInstance:
       propertyPath: textComponent
       value: 
       objectReference: {fileID: 585379707}
+    - target: {fileID: 3602016121244933742, guid: 2b1037b4b1b3e064bbc3e531dc412d58, type: 3}
+      propertyPath: lettersPerSecond
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 7959906308287446471, guid: 2b1037b4b1b3e064bbc3e531dc412d58, type: 3}
       propertyPath: anim
       value: 
