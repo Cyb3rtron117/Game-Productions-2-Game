@@ -32,6 +32,7 @@ public class CardPickUp : MonoBehaviour
     [Header("Sounds")]
     public AudioSource PickupSound;
     public AudioSource DropSound;
+    public AudioSource ThrowSound;
 
     [Header("For card launch")]
     public float cardUppies = 0.5f;
@@ -184,6 +185,6 @@ public class CardPickUp : MonoBehaviour
         //rb.AddRelativeForce(launchDir * 25f, ForceMode.Impulse);
         rb.AddForce(launchDir * 25f, ForceMode.Impulse);
 
-        DropSound.Play();//throwsound
+        ThrowSound.Play();//throwsound
     }
 }

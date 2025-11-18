@@ -31,6 +31,8 @@ public class FirstPersonController : MonoBehaviour
     public static bool IsInteracting = false; //bool for cards to check if player is pressing interact
     [SerializeField] private bool _isInteracting = false;
 
+    public AudioSource walkSound;
+
     void Awake()
     {
         playerInputSys = new PlayerInputSystem(); //initialises the InputSystem
@@ -135,16 +137,21 @@ public class FirstPersonController : MonoBehaviour
         transform.localRotation = panRotation;
         
 
-        //updating animator for walking
+        //updating sound for walking
         if(moveDir != Vector3.zero)
         {
             isWalking = true;
-            UpdateAnimations();
+            //UpdateAnimations();
+            if (!walkSound.isPlaying)
+            {
+                walkSound.Play();
+            }
         }
         else
         {
             isWalking = false;
-            UpdateAnimations();
+            //UpdateAnimations();
+            walkSound.Stop();
         }
 
         //better falling logic

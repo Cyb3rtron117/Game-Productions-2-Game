@@ -10,6 +10,7 @@ public class Tutorial3 : MonoBehaviour
     public float timer;
 
     public bool startLoop = false;
+    public AudioSource loopSound;
     [Header("Player")]
     public Transform playerSpawn;
     public GameObject Player;
@@ -38,6 +39,7 @@ public class Tutorial3 : MonoBehaviour
         if (startLoop)
         {
             
+
             if (timer <= 0f)
             {
                 ResetLoop();
@@ -45,6 +47,10 @@ public class Tutorial3 : MonoBehaviour
             else
             {
                 timer -= Time.fixedDeltaTime;
+            }
+            if (timer <= 2.5f && !loopSound.isPlaying)
+            {
+                loopSound.Play();
             }
         }
 
@@ -60,6 +66,7 @@ public class Tutorial3 : MonoBehaviour
 
     public void ResetLoop()
     {
+        loopSound.Stop();
         Cursor.lockState = CursorLockMode.Locked;
 
         InteractText.SetActive(false);

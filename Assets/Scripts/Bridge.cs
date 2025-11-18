@@ -4,6 +4,7 @@ public class Bridge : MonoBehaviour
 {
     public Animator anim;
     public bool bridgeExtended = false;
+    public AudioSource bridgeSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,5 +31,10 @@ public class Bridge : MonoBehaviour
     {
         bridgeExtended = false;
         anim.SetBool("extended", bridgeExtended);
+    }
+
+    public void PlaySound()
+    {
+        bridgeSound.Play();
     }
 }

@@ -10,6 +10,8 @@ public class TimeLoop : MonoBehaviour
     public float timer;
     public static int LoopCount = 1;
     [SerializeField] private int _loopCount = 1;
+
+    public AudioSource loopSound;
     [Header("Player")]
     public Transform playerSpawn;
     public GameObject Player;
@@ -45,7 +47,9 @@ public class TimeLoop : MonoBehaviour
     {
         timerText.SetText("Next Loop In: " + timer.ToString("00") + "s");
 
-        if(timer <= 0f)
+        
+
+        if (timer <= 0f)
         {
             ResetLoop();
         }
@@ -54,10 +58,16 @@ public class TimeLoop : MonoBehaviour
             timer -= Time.fixedDeltaTime;
         }
 
+        if (timer <= 2.5f && !loopSound.isPlaying)
+        {
+            loopSound.Play();
+        }
+
     }
 
     public void ResetLoop()
     {
+        loopSound.Stop();
         Cursor.lockState = CursorLockMode.Locked;
 
         InteractText.SetActive(false);
