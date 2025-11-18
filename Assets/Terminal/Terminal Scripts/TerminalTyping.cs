@@ -20,7 +20,9 @@ public class TerminalTyping : MonoBehaviour
         textComponent.text = "";
 
         if (typingCoroutine != null)
+        {
             StopCoroutine(typingCoroutine);
+        }
 
         typingCoroutine = StartCoroutine(TypeText());
     }
@@ -28,7 +30,9 @@ public class TerminalTyping : MonoBehaviour
     public void StopTyping()
     {
         if (typingCoroutine != null)
+        {
             StopCoroutine(typingCoroutine);
+        }
     }
 
     private IEnumerator TypeText()
@@ -38,5 +42,6 @@ public class TerminalTyping : MonoBehaviour
             textComponent.text += fullText[i];
             yield return new WaitForSeconds(1f / lettersPerSecond);
         }
+        StopCoroutine(typingCoroutine);
     }
 }

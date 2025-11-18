@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class RetractableCeiling : MonoBehaviour
+public class MovingPlatform : MonoBehaviour
 {
     
     public Transform startPoint;       // Left point (fully retracted)
@@ -29,6 +29,22 @@ public class RetractableCeiling : MonoBehaviour
         if (Vector3.Distance(transform.position, target) < 0.01f)
         {
             movingLeft = !movingLeft;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.CompareTag("Player"))
+        {
+            collision.transform.SetParent(gameObject.transform, true);
+        }
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            collision.transform.SetParent(null, true);
         }
     }
 }

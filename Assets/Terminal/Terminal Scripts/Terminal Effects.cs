@@ -25,13 +25,19 @@ public class TerminalEffects : MonoBehaviour
     void Start()
     {
         if (screenRenderer != null)
+        {
             screenRenderer.material = new Material(screenRenderer.material);
+        }
 
         if (panelRenderer != null)
+        {
             panelRenderer.material = new Material(panelRenderer.material);
+        }
 
         if (screenRenderer != null)
+        {
             screenRenderer.material.color = screenOffColor;
+        }
     }
 
     void Update()
@@ -45,7 +51,7 @@ public class TerminalEffects : MonoBehaviour
             if (t >= 1f)
             {
                 poweringOn = false;
-                OnScreenPoweredOn?.Invoke(); // 🔹 notify TerminalInteraction
+                //OnScreenPoweredOn?.Invoke(); // 🔹 notify TerminalInteraction
             }
         }
 
@@ -56,7 +62,9 @@ public class TerminalEffects : MonoBehaviour
             screenRenderer.material.color = Color.Lerp(screenOnColor, screenOffColor, t);
 
             if (t >= 1f)
+            {
                 poweringOff = false;
+            }
         }
 
         if (!poweringOff && !poweringOn && panelRenderer != null)
